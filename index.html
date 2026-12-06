@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <script>try{var __t=localStorage.getItem("ck360-theme");if(__t==="light"||__t==="dark"){document.documentElement.setAttribute("data-theme",__t);}}catch(e){}</script>
     <link rel="icon" href="data:," />
     <title>Acompanhamento 360 - CK Clinic</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,7 +35,7 @@
         --radius:22px;
       }
       @media (prefers-color-scheme: dark){
-        :root{
+        :root:not([data-theme="light"]){
           --bg:#0d1512;
           --bg-grad:#0a100d;
           --surface:#16211c;
@@ -56,6 +57,16 @@
           --shadow-sm:0 4px 14px rgba(0,0,0,.3);
         }
       }
+      :root[data-theme="dark"]{
+        --bg:#0d1512; --bg-grad:#0a100d; --surface:#16211c; --surface-2:#1c2a23;
+        --ink:#eef5f1; --ink-2:#a9bcb1; --ink-3:#71857a; --line:#26362e;
+        --green:#2fbb7f; --green-deep:#0e3d27; --green-soft:#173527;
+        --amber:#e5a83d; --amber-soft:#3a2c12; --red:#e0705f; --red-soft:#3d1f19;
+        --blue:#6ea8dd; --blue-soft:#1d2f45;
+        --shadow:0 10px 30px rgba(0,0,0,.35); --shadow-sm:0 4px 14px rgba(0,0,0,.3);
+        color-scheme:dark;
+      }
+      :root[data-theme="light"]{color-scheme:light}
       *{box-sizing:border-box}
       html,body{margin:0;padding:0}
       body{
@@ -383,6 +394,155 @@
       }
       .tabbar button svg{width:21px;height:21px;stroke:currentColor}
       .tabbar button.on{background:var(--green);color:#fff}
+      /* ---------- Top actions / theme ---------- */
+      .top-actions{display:flex;gap:8px;flex:0 0 auto}
+      .theme-btn{
+        width:44px;height:44px;border-radius:14px;background:var(--surface);
+        display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm);
+      }
+      .theme-btn svg{width:21px;height:21px;stroke:var(--ink)}
+
+      /* ---------- Agenda fix (no squeezed columns) ---------- */
+      .appt .date-box{flex:0 0 54px;width:54px}
+      .appt .a-info{flex:1 1 0%;min-width:0}
+      .appt .a-info b,.appt .a-info span{overflow-wrap:break-word;word-break:normal}
+      .appt .a-info .tag{display:inline-block}
+
+      /* ---------- Nutritionist plan ---------- */
+      .card-head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+      .edit-plan-btn{
+        background:var(--green-soft);color:var(--green);font-weight:800;font-size:12.5px;
+        padding:8px 13px;border-radius:999px;min-height:36px;white-space:nowrap;flex:0 0 auto;
+      }
+      .plan-meta{font-size:12.5px;color:var(--ink-2);font-weight:700;margin:2px 0 6px;line-height:1.45}
+      .plan-meta b{color:var(--green)}
+      .plan-obs{
+        background:var(--amber-soft);border-radius:13px;padding:11px 13px;margin-top:12px;
+        font-size:13px;line-height:1.5;color:var(--ink);
+      }
+      .plan-obs b{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--amber);margin-bottom:3px}
+      .plan-edit{display:none;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+      .plan-edit.open{display:block}
+      .plan-edit h4{margin:0 0 4px;font-family:"Sora",sans-serif;font-size:14.5px}
+      .plan-edit .hint{font-size:12.5px;color:var(--ink-2);margin:0 0 12px;line-height:1.45}
+      .field{margin-bottom:11px}
+      .field label{display:block;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);margin-bottom:5px}
+      .field input,.field textarea{
+        width:100%;border:1.5px solid var(--line);border-radius:13px;padding:10px 12px;
+        font-family:inherit;font-size:14px;background:var(--surface);color:var(--ink);
+      }
+      .field textarea{min-height:64px;resize:vertical;line-height:1.45}
+      .field input:focus,.field textarea:focus{outline:none;border-color:var(--green)}
+      .meal-edit-block{background:var(--surface-2);border-radius:15px;padding:12px;margin-bottom:10px}
+      .meal-edit-block .meb-title{font-weight:800;font-size:13px;color:var(--green);margin-bottom:9px}
+      .meb-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+      .meb-grid .field{margin-bottom:0}
+      @media (max-width:380px){.meb-grid{grid-template-columns:1fr 1fr}}
+      .form-actions{display:flex;gap:8px;margin-top:12px}
+      .form-actions .pill-btn{flex:1}
+      .save-ok{font-size:12.5px;color:var(--green);font-weight:800;text-align:center;margin-top:9px;min-height:16px}
+
+      /* ---------- Barcode scanner ---------- */
+      .scan-box{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+      .scan-panel{display:none;margin-top:12px}
+      .scan-panel.open{display:block}
+      .scan-video-wrap{
+        border-radius:16px;overflow:hidden;background:#0b120e;position:relative;display:none;
+      }
+      .scan-video-wrap.on{display:block}
+      .scan-video-wrap video{width:100%;height:230px;object-fit:cover;display:block}
+      .scan-frame{
+        position:absolute;inset:52px 34px;border:2.5px solid rgba(255,255,255,.9);border-radius:14px;pointer-events:none;
+      }
+      .scan-status{font-size:13px;color:var(--ink-2);font-weight:600;line-height:1.5;margin-top:10px}
+      .scan-result{display:none;margin-top:13px;border-radius:16px;padding:14px;background:var(--surface-2)}
+      .scan-result.show{display:block}
+      .scan-result .prod{font-family:"Sora",sans-serif;font-size:15.5px;font-weight:700;line-height:1.3}
+      .scan-result .brand{font-size:12.5px;color:var(--ink-2);font-weight:600;margin-top:2px}
+      .verdict{
+        display:inline-block;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;margin-top:9px;
+      }
+      .verdict.good{background:var(--green-soft);color:var(--green)}
+      .verdict.mid{background:var(--amber-soft);color:var(--amber)}
+      .verdict.bad{background:var(--red-soft);color:var(--red)}
+      .nutri-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+      .nutri-grid .n{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center}
+      .nutri-grid .n b{display:block;font-size:13.5px;font-weight:800}
+      .nutri-grid .n span{font-size:10.5px;color:var(--ink-2);font-weight:700}
+      .scan-result .why{font-size:13px;line-height:1.55;margin-top:11px;color:var(--ink)}
+      .scan-result .src{font-size:11.5px;color:var(--ink-3);font-weight:600;margin-top:8px}
+      .score-row{display:flex;align-items:center;gap:14px;margin-top:12px}
+      .score-circle{
+        width:74px;height:74px;flex:0 0 auto;border-radius:50%;display:flex;flex-direction:column;
+        align-items:center;justify-content:center;color:#fff;
+      }
+      .score-circle b{font-family:"Sora",sans-serif;font-size:26px;font-weight:800;line-height:1}
+      .score-circle span{font-size:9.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;opacity:.9}
+      .score-circle.good{background:var(--green)} .score-circle.mid{background:var(--amber)} .score-circle.bad{background:var(--red)}
+      .score-verdict{flex:1;min-width:0}
+      .score-verdict b{font-family:"Sora",sans-serif;font-size:16px;display:block;line-height:1.25}
+      .score-verdict span{font-size:12.5px;color:var(--ink-2);font-weight:600;line-height:1.45;display:block;margin-top:2px}
+      .points{margin-top:12px}
+      .points h5{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+      .points.pos h5{color:var(--green)} .points.neg h5{color:var(--red)}
+      .points ul{margin:0;padding:0;list-style:none}
+      .points li{font-size:13px;line-height:1.5;padding:4px 0 4px 22px;position:relative}
+      .points.pos li::before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:800}
+      .points.neg li::before{content:"✕";position:absolute;left:2px;color:var(--red);font-weight:800}
+
+      /* ---------- Habits / sleep / goals / markers ---------- */
+      .progress-track{height:9px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+      .progress-fill{height:100%;border-radius:99px;background:var(--green);transition:width .5s ease}
+      .progress-fill.blue{background:var(--blue)}
+      .goal-row{padding:11px 0;border-bottom:1px solid var(--line)}
+      .goal-row:last-child{border-bottom:none;padding-bottom:2px}
+      .goal-row .g-top{display:flex;justify-content:space-between;gap:10px;font-size:13.5px}
+      .goal-row .g-top b{font-weight:800}
+      .goal-row .g-top span{font-weight:800;color:var(--green);white-space:nowrap}
+      .goal-row small{font-size:12.5px;color:var(--ink-2);font-weight:600}
+      .marker{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+      .marker:last-child{border-bottom:none;padding-bottom:2px}
+      .marker .mk-info{flex:1;min-width:0}
+      .marker .mk-info b{font-size:14px;font-weight:800;display:block}
+      .marker .mk-info span{font-size:12px;color:var(--ink-2);font-weight:600}
+      .marker .mk-val{font-family:"Sora",sans-serif;font-weight:800;font-size:15px;white-space:nowrap}
+      .photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+      .photo-slot{
+        border:1.5px dashed var(--line);border-radius:16px;padding:16px 10px;text-align:center;background:var(--surface-2);
+      }
+      .photo-slot svg{width:34px;height:34px;stroke:var(--ink-3);margin-bottom:6px}
+      .photo-slot b{display:block;font-size:13px;font-weight:800}
+      .photo-slot span{font-size:11.5px;color:var(--ink-2);font-weight:600;line-height:1.4;display:block}
+
+      /* ---------- Contents ---------- */
+      .content-card{
+        display:flex;gap:12px;width:100%;text-align:left;padding:13px 0;border-bottom:1px solid var(--line);
+        align-items:flex-start;min-height:0;
+      }
+      .content-card:last-child{border-bottom:none}
+      .content-card .c-ic{width:42px;height:42px;flex:0 0 auto;border-radius:13px;display:flex;align-items:center;justify-content:center}
+      .content-card .c-ic svg{width:21px;height:21px}
+      .content-card .c-info{flex:1;min-width:0}
+      .content-card .c-info b{font-size:14.5px;font-weight:800;display:block;line-height:1.3}
+      .content-card .c-info span{font-size:12.5px;color:var(--ink-2);font-weight:600;display:block;margin-top:2px;line-height:1.4}
+      .theme-chip{
+        display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.03em;padding:3px 9px;border-radius:999px;
+        background:var(--green-soft);color:var(--green);margin-bottom:5px;
+      }
+      .reader{display:none}
+      .reader.open{display:block}
+      .reader h3{font-size:19px;line-height:1.3}
+      .reader .r-meta{font-size:12.5px;color:var(--ink-2);font-weight:700;margin-bottom:12px}
+      .reader p{font-size:14.5px;line-height:1.7;color:var(--ink);margin:0 0 12px}
+      .back-btn{
+        display:inline-flex;align-items:center;gap:6px;background:var(--green-soft);color:var(--green);
+        font-weight:800;font-size:13px;padding:8px 14px;border-radius:999px;min-height:36px;margin-bottom:12px;
+      }
+
+      /* ---------- Tab bar with 7 tabs ---------- */
+      .tabbar button{font-size:9.5px;padding:8px 1px;letter-spacing:-.01em}
+      .tabbar button svg{width:20px;height:20px}
+
       .footer-note{
         text-align:center;font-size:12px;color:var(--ink-3);font-weight:600;
         margin-top:26px;line-height:1.6;
@@ -401,10 +561,15 @@
           <div class="name" id="patientName">Paciente Exemplo</div>
           <span class="clinic-chip"><span class="dot"></span>CK Clinic · Dr. Kitaro</span>
         </div>
-        <button class="bell" id="bellBtn" aria-label="Ver alertas">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-          <span class="badge" id="bellBadge"></span>
-        </button>
+        <div class="top-actions">
+          <button class="theme-btn" id="themeBtn" aria-label="Alternar tema claro ou escuro">
+            <span id="themeIcon" style="display:flex"></span>
+          </button>
+          <button class="bell" id="bellBtn" aria-label="Ver alertas">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span class="badge" id="bellBadge"></span>
+          </button>
+        </div>
       </header>
 
       <!-- Brand / address -->
@@ -499,22 +664,88 @@
 
         <h2 class="section-title">Nutrição <small>Plano da CK Clinic</small></h2>
         <div class="card" id="nutritionCard">
-          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>Plano alimentar de hoje</h3>
-          <div id="mealList"></div>
-          <div class="macro-row">
-            <div class="macro"><b id="macroKcal">1.490</b><span>kcal do dia</span></div>
-            <div class="macro"><b>118 g</b><span>proteína</span></div>
-            <div class="macro"><b>96 g</b><span>carboidrato</span></div>
+          <div class="card-head-row">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>Plano alimentar de hoje</h3>
+            <button class="edit-plan-btn" id="editPlanBtn">Editar plano</button>
           </div>
+          <p class="plan-meta" id="planMeta"></p>
+          <div id="mealList"></div>
+          <div class="plan-obs" id="planObs" style="display:none"><b>Observações do nutricionista</b><span id="planObsText"></span></div>
+          <div class="macro-row">
+            <div class="macro"><b id="macroKcal">0</b><span>kcal do dia</span></div>
+            <div class="macro"><b id="macroProt">0 g</b><span>proteína</span></div>
+            <div class="macro"><b id="macroCarb">0 g</b><span>carboidrato</span></div>
+          </div>
+
+          <div class="plan-edit" id="planEdit">
+            <h4>Plano do nutricionista</h4>
+            <p class="hint">O nutricionista monta ou ajusta as refeições do dia. Ao salvar, o plano novo aparece aqui na hora, com o nome de quem atualizou e a data.</p>
+            <div class="field">
+              <label for="nutriNameInput">Nome do nutricionista</label>
+              <input type="text" id="nutriNameInput" placeholder="Ex.: Dra. Luiza Prado — Nutricionista CK Clinic" />
+            </div>
+            <div id="planFields"></div>
+            <div class="field">
+              <label for="nutriObsInput">Observações do nutricionista</label>
+              <textarea id="nutriObsInput" placeholder="Orientações para o paciente seguir com este plano…"></textarea>
+            </div>
+            <div class="form-actions">
+              <button class="pill-btn ghost" id="planCancelBtn">Cancelar</button>
+              <button class="pill-btn" id="planSaveBtn">Salvar plano</button>
+            </div>
+            <div class="save-ok" id="planSaveOk"></div>
+          </div>
+
           <div class="add-row">
             <input type="text" id="mealInput" placeholder="Registrar refeição… ex.: Lanche da tarde" aria-label="Registrar refeição" />
             <button class="pill-btn" id="mealAddBtn">Registrar</button>
+          </div>
+
+          <div class="scan-box">
+            <h3 style="font-size:15px"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8"/><path d="M11 8v8"/><path d="M15 8v8"/><path d="M19 8v8"/></svg>Esse alimento é saudável?</h3>
+            <p class="sub" style="margin-bottom:0">Escaneie o código de barras e veja a nota do alimento, de 0 a 100, com os pontos positivos e negativos da porção e o porquê da nota — no modelo do Desrotulando.</p>
+            <button class="pill-btn" id="scanOpenBtn" style="width:100%;margin-top:12px">Escanear código de barras</button>
+            <div class="scan-panel" id="scanPanel">
+              <div class="scan-video-wrap" id="scanVideoWrap">
+                <video id="scanVideo" playsinline muted></video>
+                <div class="scan-frame"></div>
+              </div>
+              <p class="scan-status" id="scanStatus">Aponte a câmera para o código de barras ou digite o código abaixo.</p>
+              <div class="add-row" style="margin-top:10px">
+                <input type="text" inputmode="numeric" id="barcodeInput" placeholder="Digitar código… ex.: 7891000100103" aria-label="Digitar código de barras" />
+                <button class="pill-btn" id="barcodeSearchBtn">Buscar</button>
+              </div>
+              <button class="pill-btn ghost" id="scanStopBtn" style="width:100%;margin-top:10px;display:none">Parar câmera</button>
+              <div class="scan-result" id="scanResult"></div>
+            </div>
           </div>
         </div>
 
         <h2 class="section-title">Lembretes</h2>
         <div class="card" id="remCard">
           <div id="remList"></div>
+        </div>
+
+        <h2 class="section-title">Sono, água e hábitos</h2>
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Sono e hidratação</h3>
+          <div class="goal-row">
+            <div class="g-top"><b>Sono da última noite</b><span id="sleepDetail">7h 20</span></div>
+            <small id="sleepNote">Meta: 7 a 9 horas · deitou às 23:10 e acordou às 06:30</small>
+            <div class="progress-track"><div class="progress-fill" id="sleepBar" style="width:81%"></div></div>
+          </div>
+          <div class="goal-row">
+            <div class="g-top"><b>Água hoje</b><span id="waterDetail">1,25 L de 2 L</span></div>
+            <small>Use os botões + e − no topo da aba Hoje para registrar os copos (1 copo = 250 ml).</small>
+            <div class="progress-track"><div class="progress-fill blue" id="waterBar" style="width:62%"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Hábitos de hoje</h3>
+          <p class="sub">Os hábitos que sustentam o resultado no dia a dia. Toque no círculo ao concluir.</p>
+          <div id="habitList"></div>
+          <div class="dose-progress" id="habitProgress"></div>
         </div>
 
         <div class="card">
@@ -551,9 +782,56 @@
           <div class="sg"><span>Adesão às doses</span><b>93%</b><small>últimos 30 dias</small></div>
         </div>
 
+        <h2 class="section-title">Medidas e composição corporal</h2>
+        <div class="stat-grid">
+          <div class="sg"><span>Cintura</span><b id="waistVal2">98 cm</b><small>−9 cm desde o início (107 cm)</small></div>
+          <div class="sg"><span>Quadril</span><b id="hipVal">112 cm</b><small>−6 cm desde o início (118 cm)</small></div>
+          <div class="sg"><span>Gordura corporal</span><b id="fatVal">33,4%</b><small>−4,7 p.p. desde o início (38,1%)</small></div>
+          <div class="sg"><span>Massa magra</span><b id="leanVal">57,6 kg</b><small>+0,4 kg desde o início (57,2 kg)</small></div>
+        </div>
+
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>Fotos de evolução</h3>
+          <p class="sub">Fotos sempre no mesmo ângulo e horário ajudam a enxergar a mudança que a balança não mostra.</p>
+          <div class="photo-grid" id="photoGrid"></div>
+          <button class="pill-btn ghost" id="photoAddBtn" style="width:100%;margin-top:12px">Registrar foto de hoje</button>
+        </div>
+
+        <h2 class="section-title">Metas</h2>
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>Metas da semana</h3>
+          <div id="goalsWeekly"></div>
+        </div>
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>Metas de longo prazo</h3>
+          <div id="goalsLong"></div>
+        </div>
+
+        <h2 class="section-title">Longevidade</h2>
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Painel de longevidade</h3>
+          <p class="sub">Os marcadores que o Dr. Kitaro acompanha a cada ciclo de exames, com a meta definida para você.</p>
+          <div id="markerList"></div>
+        </div>
+
         <h2 class="section-title">Histórico de pesagens</h2>
         <div class="card">
           <div id="weighList"></div>
+        </div>
+      </section>
+
+      <!-- ============ TREINO ============ -->
+      <section class="tab-panel" id="panel-treino">
+        <h2 class="section-title" style="margin-top:18px">Treino</h2>
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5 17.5 17.5"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg><span id="workoutTitle">Treino de hoje</span></h3>
+          <p class="sub" id="workoutSub">Força para preservar e ganhar massa magra durante a perda de peso. Toque no círculo ao concluir cada exercício.</p>
+          <div id="exerciseList"></div>
+          <div class="dose-progress" id="exerciseProgress"></div>
+        </div>
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>Plano da semana</h3>
+          <div id="weekPlanList"></div>
         </div>
       </section>
 
@@ -584,6 +862,27 @@
         </div>
       </section>
 
+      <!-- ============ CONTEÚDOS ============ -->
+      <section class="tab-panel" id="panel-conteudos">
+        <h2 class="section-title" style="margin-top:18px">Conteúdos</h2>
+        <div class="card" id="contentListCard">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Aprenda com a CK Clinic</h3>
+          <p class="sub">Materiais educativos sobre emagrecimento, menopausa, performance e longevidade. Toque em um tema para ler.</p>
+          <div id="contentList"></div>
+          <div class="empty" style="padding:18px 10px 6px">
+            <b>Novos conteúdos a caminho</b>
+            <p>A equipe da CK Clinic adiciona novos materiais aqui. Quando um conteúdo novo entrar, ele aparece nesta lista.</p>
+          </div>
+        </div>
+        <div class="card reader" id="contentReader">
+          <button class="back-btn" id="readerBackBtn">← Voltar aos conteúdos</button>
+          <span class="theme-chip" id="readerTheme"></span>
+          <h3 id="readerTitle"></h3>
+          <div class="r-meta" id="readerMeta"></div>
+          <div id="readerBody"></div>
+        </div>
+      </section>
+
       <!-- ============ ALERTAS ============ -->
       <section class="tab-panel" id="panel-alertas">
         <h2 class="section-title" style="margin-top:18px">Alertas</h2>
@@ -609,6 +908,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
         Evolução
       </button>
+      <button class="tab-btn" data-tab="treino">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5 17.5 17.5"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>
+        Treino
+      </button>
       <button class="tab-btn" data-tab="agenda">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
         Agenda
@@ -616,6 +919,10 @@
       <button class="tab-btn" data-tab="exames">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
         Exames
+      </button>
+      <button class="tab-btn" data-tab="conteudos">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Conteúdos
       </button>
       <button class="tab-btn" data-tab="alertas">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
@@ -655,11 +962,83 @@
             { time: "07:30", name: "Creatina 5 g", detail: "1 dose · junto ao whey", done: true },
             { time: "21:00", name: "Colágeno 10 g", detail: "1 dose · à noite", done: false }
           ],
+          planMeta: {
+            nutritionist: "Dra. Luiza Prado — Nutricionista CK Clinic",
+            updated: "02/12/2026",
+            obs: "Priorizar proteína em todas as refeições, manter 2 litros de água por dia e não pular o lanche da tarde nos dias de treino."
+          },
           meals: [
-            { name: "Café da manhã", detail: "Ovos mexidos, queijo branco e café sem açúcar", kcal: "320 kcal", icon: "sun" },
-            { name: "Almoço", detail: "Frango grelhado, arroz integral, feijão e salada verde", kcal: "540 kcal", icon: "sun" },
-            { name: "Lanche da tarde", detail: "Iogurte natural com morangos", kcal: "150 kcal", icon: "cup" },
-            { name: "Jantar (planejado)", detail: "Salmão, legumes no vapor e purê de abóbora", kcal: "480 kcal", icon: "moon" }
+            { name: "Café da manhã", detail: "Ovos mexidos (2 un.), queijo branco (30 g) e café sem açúcar", kcalNum: 320, prot: 26, carb: 22, kind: "plan", icon: "sun" },
+            { name: "Lanche da manhã", detail: "Maçã (1 un.) com pasta de amendoim integral (1 col. sopa)", kcalNum: 120, prot: 10, carb: 12, kind: "plan", icon: "cup" },
+            { name: "Almoço", detail: "Frango grelhado (150 g), arroz integral (4 col. sopa), feijão (1 concha) e salada verde", kcalNum: 540, prot: 42, carb: 38, kind: "plan", icon: "sun" },
+            { name: "Lanche da tarde", detail: "Iogurte natural (170 g) com morangos (5 un.)", kcalNum: 150, prot: 12, carb: 14, kind: "plan", icon: "cup" },
+            { name: "Jantar", detail: "Salmão (130 g), legumes no vapor e purê de abóbora (3 col. sopa)", kcalNum: 480, prot: 36, carb: 20, kind: "plan", icon: "moon" },
+            { name: "Ceia", detail: "Chá de camomila e castanhas (15 g)", kcalNum: 110, prot: 9, carb: 8, kind: "plan", icon: "moon" }
+          ],
+          habits: [
+            { name: "Café da manhã com proteína", detail: "Começar o dia com proteína ajuda na saciedade", done: true },
+            { name: "2 litros de água", detail: "Distribuir ao longo do dia, sem esperar ter sede", done: false },
+            { name: "Treino do dia", detail: "Força — membros inferiores e core", done: false },
+            { name: "Sem açúcar nas bebidas", detail: "Café e chás sem açúcar ou adoçante", done: true },
+            { name: "Dormir até as 23h", detail: "Sono regular faz parte do tratamento", done: false }
+          ],
+          workout: {
+            title: "Treino de hoje — Força: inferiores e core",
+            exercises: [
+              { name: "Agachamento livre", sets: "4x", detail: "10 repetições · 20 kg", done: true },
+              { name: "Leg press", sets: "3x", detail: "12 repetições · 80 kg", done: true },
+              { name: "Cadeira extensora", sets: "3x", detail: "12 repetições · 25 kg", done: false },
+              { name: "Panturrilha em pé", sets: "4x", detail: "15 repetições · 40 kg", done: false },
+              { name: "Prancha abdominal", sets: "3x", detail: "40 segundos por série", done: false }
+            ]
+          },
+          weekPlan: [
+            { day: "Seg", what: "Força — membros inferiores", tag: "Feito", tagClass: "green" },
+            { day: "Ter", what: "Cardio leve — caminhada inclinada, 30 min", tag: "Feito", tagClass: "green" },
+            { day: "Qua", what: "Força — membros superiores", tag: "Feito", tagClass: "green" },
+            { day: "Qui", what: "Cardio — bicicleta, 25 min", tag: "Hoje", tagClass: "amber" },
+            { day: "Sex", what: "Força — corpo todo e core", tag: "Programado", tagClass: "blue" },
+            { day: "Sáb", what: "Caminhada ao ar livre, 40 min", tag: "Programado", tagClass: "blue" },
+            { day: "Dom", what: "Descanso e mobilidade leve", tag: "Descanso", tagClass: "blue" }
+          ],
+          photos: [
+            { label: "Início", date: "19/10/2026", weight: "92,4 kg" },
+            { label: "Atual", date: "06/12/2026", weight: "86,5 kg" }
+          ],
+          goalsWeekly: [
+            { name: "Treinar 4x na semana", cur: 3, total: 4, label: "3 de 4 treinos" },
+            { name: "Bater 2 L de água em 5 dias", cur: 4, total: 5, label: "4 de 5 dias" },
+            { name: "Dormir 7h ou mais em 5 noites", cur: 3, total: 5, label: "3 de 5 noites" },
+            { name: "Seguir o plano alimentar", cur: 80, total: 100, label: "80% da semana" }
+          ],
+          goalsLong: [
+            { name: "Peso: chegar a 78 kg", detail: "Atual: 86,5 kg · faltam 8,5 kg" },
+            { name: "Cintura abaixo de 88 cm", detail: "Atual: 98 cm · início: 107 cm" },
+            { name: "Gordura corporal abaixo de 26%", detail: "Atual: 33,4% · início: 38,1%" },
+            { name: "Massa magra: ganhar 2 kg", detail: "Atual: 57,6 kg · início: 57,2 kg" },
+            { name: "Manter a HbA1c abaixo de 5,7%", detail: "Atual: 5,6% no último exame" }
+          ],
+          markers: [
+            { name: "Hemoglobina glicada (HbA1c)", meta: "Meta: abaixo de 5,7%", value: "5,6%", tag: "Na meta", tagClass: "green" },
+            { name: "Glicemia de jejum", meta: "Meta: abaixo de 100 mg/dL", value: "92", tag: "Na meta", tagClass: "green" },
+            { name: "Colesterol total", meta: "Meta: abaixo de 190 mg/dL", value: "178", tag: "Na meta", tagClass: "green" },
+            { name: "LDL (colesterol)", meta: "Meta: abaixo de 100 mg/dL", value: "104", tag: "Perto da meta", tagClass: "amber" },
+            { name: "Triglicerídeos", meta: "Meta: abaixo de 150 mg/dL", value: "132", tag: "Na meta", tagClass: "green" },
+            { name: "Vitamina D (25-OH)", meta: "Meta: entre 30 e 60 ng/mL", value: "28", tag: "Abaixo do ideal", tagClass: "amber" },
+            { name: "Pressão arterial", meta: "Meta: abaixo de 120/80 mmHg", value: "118/76", tag: "Na meta", tagClass: "green" },
+            { name: "Gordura corporal", meta: "Meta: abaixo de 26%", value: "33,4%", tag: "Em evolução", tagClass: "amber" },
+            { name: "Massa magra", meta: "Meta: ganhar 2 kg no ciclo", value: "57,6 kg", tag: "Em evolução", tagClass: "amber" }
+          ],
+          contents: [
+            { theme: "Emagrecimento", color: "green", icon: "sun", title: "Como funciona o tratamento de emagrecimento", minutes: "5 min de leitura", body: "O tratamento de emagrecimento na CK Clinic combina acompanhamento médico, plano alimentar, treino de força, sono e hábitos. Não existe uma única medida isolada: é o conjunto, repetido com constância, que sustenta a perda de peso ao longo do tempo.\n\nA balança é só um dos sinais. Cintura, composição corporal, exames e como você se sente no dia a dia também mostram a evolução — por isso o app registra tudo isso junto.\n\nSe algo não estiver funcionando, traga para a consulta. Ajustar a rota faz parte do tratamento, e nenhuma dúvida é pequena demais." },
+            { theme: "Alimentação", color: "green", icon: "meal", title: "Proteína em todas as refeições: por que ela importa", minutes: "4 min de leitura", body: "A proteína ajuda na saciedade e é a matéria-prima para manter a massa magra enquanto o peso desce. Na prática, isso significa incluir uma fonte de proteína em cada refeição: ovos, carnes, peixes, frango, iogurte, queijos, leguminosas e suplementos quando o nutricionista indica.\n\nSeu plano alimentar já distribui a proteína ao longo do dia. Se alguma refeição ficar difícil de cumprir, anote e converse com o nutricionista na próxima consulta para ajustar as porções à sua rotina." },
+            { theme: "Sono", color: "blue", icon: "moon", title: "Sono e peso: a relação que pouca gente conhece", minutes: "4 min de leitura", body: "Dormir mal com frequência pode aumentar a fome no dia seguinte, piorar a vontade de doces e reduzir a disposição para treinar. Por isso o sono entra no acompanhamento como parte do tratamento, e não como detalhe.\n\nHorário regular para deitar, menos tela na última hora do dia e um quarto escuro e fresco são medidas simples que costumam ajudar. A meta geral é de 7 a 9 horas por noite, ajustada à sua realidade com a equipe." },
+            { theme: "Atividade física", color: "green", icon: "dumbbell", title: "Treino de força para preservar massa magra", minutes: "5 min de leitura", body: "Quando o peso desce, parte do que se perde pode ser massa magra se não houver treino de força e proteína suficiente. O treino de força ajuda a preservar músculos, força e autonomia — pontos centrais também para a longevidade.\n\nO plano da semana alterna força e cardio leve. Respeite os dias de descanso: é neles que o corpo se recupera. Dor forte ou fora do comum não é sinal de treino bom — avise a equipe se aparecer." },
+            { theme: "Medicamentos e injetáveis", color: "blue", icon: "syringe", title: "Injetáveis no tratamento: o que esperar", minutes: "6 min de leitura", body: "Medicamentos injetáveis usados no tratamento do peso atuam em mecanismos de fome e saciedade e são sempre prescritos e acompanhados pelo médico, com dose e frequência individuais. Eles fazem parte de um conjunto que inclui alimentação, treino e sono — não substituem esses pilares.\n\nNáusea e desconforto no estômago podem aparecer nas primeiras semanas e costumam ser relatados nas consultas para ajuste. Nunca mude a dose por conta própria e não atrase a aplicação semanal sem falar com a clínica." },
+            { theme: "Menopausa", color: "amber", icon: "sun", title: "Menopausa, metabolismo e composição corporal", minutes: "5 min de leitura", body: "Na menopausa, as mudanças hormonais podem facilitar o acúmulo de gordura na região abdominal e a perda de massa magra. Isso não significa que o peso não possa ser cuidado — significa que o plano precisa considerar essa fase: proteína adequada, treino de força, sono e exames em dia ganham ainda mais importância.\n\nNa CK Clinic, os marcadores do painel de longevidade e a composição corporal ajudam a equipe a acompanhar essa fase com dados, e não só com a balança." },
+            { theme: "Performance", color: "blue", icon: "dumbbell", title: "Energia e performance no dia a dia", minutes: "4 min de leitura", body: "Performance aqui não é só esporte: é ter energia para trabalhar, treinar, pensar com clareza e chegar ao fim do dia bem. Sono, hidratação, proteína, movimento ao longo do dia e exames em dia influenciam diretamente essa sensação.\n\nPequenos ajustes costumam somar: caminhar após as refeições, levantar-se a cada hora de trabalho sentado e manter horários regulares de sono e refeição. Registre no app como você se sente — esse relato ajuda a equipe a ajustar o plano." },
+            { theme: "Longevidade", color: "green", icon: "shield", title: "Longevidade: os marcadores que acompanhamos", minutes: "6 min de leitura", body: "Viver mais e viver bem passam por acompanhar alguns marcadores ao longo do tempo: glicemia e HbA1c, colesterol, triglicerídeos, vitamina D, pressão arterial, composição corporal e massa magra. Nenhum número isolado conta a história toda — o que importa é a tendência e o conjunto.\n\nNo painel de longevidade do app você vê cada marcador com a meta definida para você. Os exames de controle, feitos nos prazos combinados, são o que mantém esse painel atualizado." },
+            { theme: "Hábitos", color: "amber", icon: "meal", title: "Hábitos pequenos, constância grande", minutes: "3 min de leitura", body: "O resultado de um tratamento raramente vem de uma semana perfeita. Ele vem de hábitos pequenos repetidos: água ao longo do dia, proteína no café da manhã, uma caminhada depois do almoço, dormir em horário parecido.\n\nA lista de hábitos do app foi desenhada para ser possível, não perfeita. Em um dia difícil, fazer parte da lista já mantém o processo andando. Constância conta mais do que intensidade isolada." }
           ],
           reminders: [
             { name: "Beber água", detail: "2 litros ao longo do dia", time: "Dia todo", color: "blue", icon: "drop" },
@@ -731,6 +1110,27 @@
         });
         $("bellBtn").addEventListener("click", function(){ goTab("alertas"); });
 
+        /* ---------------- Theme (light / dark) ---------------- */
+        var ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+        var ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+        function isDarkTheme(){
+          var t = document.documentElement.getAttribute("data-theme");
+          if (t === "dark") return true;
+          if (t === "light") return false;
+          return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        }
+        function renderThemeIcon(){
+          $("themeIcon").innerHTML = isDarkTheme() ? ICON_SUN : ICON_MOON;
+          $("themeBtn").setAttribute("aria-label", isDarkTheme() ? "Usar tema claro (branco)" : "Usar tema escuro (preto)");
+        }
+        $("themeBtn").addEventListener("click", function(){
+          var next = isDarkTheme() ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          try { localStorage.setItem("ck360-theme", next); } catch(e){}
+          renderThemeIcon();
+        });
+        renderThemeIcon();
+
         /* ---------------- Hero / progress ---------------- */
         function currentWeight(){
           return state.weights.length ? state.weights[state.weights.length - 1].w : state.start;
@@ -767,8 +1167,8 @@
             row.innerHTML = '<div class="time">' + d.time + '</div>' +
               '<div class="info"><b></b><span></span></div>' +
               '<button class="check" aria-label="Marcar dose como tomada">' + ICONS.check + '</button>';
-            row.querySelector("b").textContent = d.name;
-            row.querySelector("span").textContent = d.detail;
+            row.querySelector(".info b").textContent = d.name;
+            row.querySelector(".info span").textContent = d.detail;
             row.querySelector(".check").addEventListener("click", function(){
               state.doses[i].done = !state.doses[i].done;
               renderDoses();
@@ -791,8 +1191,8 @@
             row.innerHTML = '<div class="time">' + d.time + '</div>' +
               '<div class="info"><b></b><span></span></div>' +
               '<button class="check" aria-label="Marcar suplemento como tomado">' + ICONS.check + '</button>';
-            row.querySelector("b").textContent = d.name;
-            row.querySelector("span").textContent = d.detail;
+            row.querySelector(".info b").textContent = d.name;
+            row.querySelector(".info span").textContent = d.detail;
             row.querySelector(".check").addEventListener("click", function(){
               state.supplements[i].done = !state.supplements[i].done;
               renderSupps();
@@ -802,7 +1202,13 @@
         }
 
         /* ---------------- Water ---------------- */
-        function renderWater(){ $("waterCount").textContent = state.water; }
+        function renderWater(){
+          $("waterCount").textContent = state.water;
+          var liters = state.water * 0.25;
+          var litersStr = liters.toFixed(2).replace(".", ",").replace(",00", "").replace(/,(\d)0$/, ",$1");
+          if ($("waterDetail")) $("waterDetail").textContent = litersStr + " L de 2 L";
+          if ($("waterBar")) $("waterBar").style.width = Math.min(100, state.water / 8 * 100) + "%";
+        }
         $("waterPlus").addEventListener("click", function(){ if (state.water < 8) state.water++; renderWater(); });
         $("waterMinus").addEventListener("click", function(){ if (state.water > 0) state.water--; renderWater(); });
 
@@ -820,32 +1226,288 @@
           btn.classList.add("applied");
         });
 
-        /* ---------------- Meals ---------------- */
+        /* ---------------- Meals / nutritionist plan ---------------- */
+        function planMeals(){ return state.meals.filter(function(m){ return m.kind === "plan"; }); }
+        function renderMacros(){
+          var kcal = 0, prot = 0, carb = 0;
+          planMeals().forEach(function(m){ kcal += (m.kcalNum || 0); prot += (m.prot || 0); carb += (m.carb || 0); });
+          $("macroKcal").textContent = kcal.toLocaleString("pt-BR");
+          $("macroProt").textContent = prot + " g";
+          $("macroCarb").textContent = carb + " g";
+        }
+        function renderPlanMeta(){
+          $("planMeta").innerHTML = "Plano de <b></b> · atualizado em <b></b>";
+          var bs = $("planMeta").querySelectorAll("b");
+          bs[0].textContent = state.planMeta.nutritionist || "Nutricionista CK Clinic";
+          bs[1].textContent = state.planMeta.updated || "—";
+          if (state.planMeta.obs){
+            $("planObs").style.display = "";
+            $("planObsText").textContent = state.planMeta.obs;
+          } else {
+            $("planObs").style.display = "none";
+          }
+        }
         function renderMeals(){
           var list = $("mealList");
           list.innerHTML = "";
           if (!state.meals.length){
-            list.innerHTML = '<div class="empty"><b>Sem refeições registradas</b><p>Registre sua primeira refeição no campo abaixo.</p></div>';
-            return;
+            list.innerHTML = '<div class="empty"><b>Sem refeições no plano</b><p>O nutricionista monta o plano no botão Editar plano, e você registra suas refeições no campo abaixo.</p></div>';
+          } else {
+            state.meals.forEach(function(m){
+              var row = document.createElement("div");
+              row.className = "meal";
+              row.innerHTML = '<div class="m-ic">' + (ICONS[m.icon] || ICONS.meal) + '</div>' +
+                '<div class="m-info"><b></b><span></span></div><div class="kcal"></div>';
+              row.querySelector(".m-info b").textContent = m.name + (m.kind === "log" ? " · registrado por você" : "");
+              row.querySelector(".m-info span").textContent = m.detail;
+              row.querySelector(".kcal").textContent = m.kind === "plan" ? (m.kcalNum + " kcal") : "—";
+              list.appendChild(row);
+            });
           }
-          state.meals.forEach(function(m){
-            var row = document.createElement("div");
-            row.className = "meal";
-            row.innerHTML = '<div class="m-ic">' + (ICONS[m.icon] || ICONS.meal) + '</div>' +
-              '<div class="m-info"><b></b><span></span></div><div class="kcal"></div>';
-            row.querySelector("b").textContent = m.name;
-            row.querySelector("span").textContent = m.detail;
-            row.querySelector(".kcal").textContent = m.kcal;
-            list.appendChild(row);
-          });
+          renderMacros();
+          renderPlanMeta();
         }
         $("mealAddBtn").addEventListener("click", function(){
           var v = $("mealInput").value.trim();
           if (!v) return;
-          state.meals.push({ name: v, detail: "Registrado por você agora", kcal: "—", icon: "cup" });
+          state.meals.push({ name: v, detail: "Registrado por você agora", kcalNum: 0, prot: 0, carb: 0, kind: "log", icon: "cup" });
           $("mealInput").value = "";
           renderMeals();
         });
+
+        /* Plan editing (nutritionist) */
+        function buildPlanFields(){
+          var wrap = $("planFields");
+          wrap.innerHTML = "";
+          planMeals().forEach(function(m, idx){
+            var block = document.createElement("div");
+            block.className = "meal-edit-block";
+            block.innerHTML =
+              '<div class="meb-title">Refeição ' + (idx + 1) + '</div>' +
+              '<div class="field"><label>Nome da refeição</label><input type="text" data-f="name" value=""></div>' +
+              '<div class="field"><label>Alimentos e porções</label><input type="text" data-f="detail" value=""></div>' +
+              '<div class="meb-grid">' +
+                '<div class="field"><label>Calorias (kcal)</label><input type="number" inputmode="numeric" min="0" data-f="kcalNum" value=""></div>' +
+                '<div class="field"><label>Proteína (g)</label><input type="number" inputmode="numeric" min="0" data-f="prot" value=""></div>' +
+                '<div class="field"><label>Carboidrato (g)</label><input type="number" inputmode="numeric" min="0" data-f="carb" value=""></div>' +
+              '</div>';
+            block.querySelector('[data-f="name"]').value = m.name;
+            block.querySelector('[data-f="detail"]').value = m.detail;
+            block.querySelector('[data-f="kcalNum"]').value = m.kcalNum || 0;
+            block.querySelector('[data-f="prot"]').value = m.prot || 0;
+            block.querySelector('[data-f="carb"]').value = m.carb || 0;
+            wrap.appendChild(block);
+          });
+        }
+        $("editPlanBtn").addEventListener("click", function(){
+          $("nutriNameInput").value = state.planMeta.nutritionist || "";
+          $("nutriObsInput").value = state.planMeta.obs || "";
+          buildPlanFields();
+          $("planSaveOk").textContent = "";
+          $("planEdit").classList.add("open");
+          $("planEdit").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        $("planCancelBtn").addEventListener("click", function(){
+          $("planEdit").classList.remove("open");
+        });
+        $("planSaveBtn").addEventListener("click", function(){
+          var blocks = $("planFields").querySelectorAll(".meal-edit-block");
+          var logs = state.meals.filter(function(m){ return m.kind === "log"; });
+          var icons = ["sun", "cup", "sun", "cup", "moon", "moon"];
+          var updated = [];
+          blocks.forEach(function(block, idx){
+            function val(f){ return block.querySelector('[data-f="' + f + '"]').value; }
+            function num(f){ var n = parseInt(val(f), 10); return isNaN(n) || n < 0 ? 0 : n; }
+            var old = planMeals()[idx] || {};
+            updated.push({
+              name: val("name").trim() || old.name || ("Refeição " + (idx + 1)),
+              detail: val("detail").trim() || old.detail || "",
+              kcalNum: num("kcalNum"), prot: num("prot"), carb: num("carb"),
+              kind: "plan", icon: old.icon || icons[idx] || "meal"
+            });
+          });
+          /* If the plan was empty, create the six standard meals */
+          if (!updated.length){
+            var defaults = ["Café da manhã", "Lanche da manhã", "Almoço", "Lanche da tarde", "Jantar", "Ceia"];
+            defaults.forEach(function(n, i){ updated.push({ name: n, detail: "", kcalNum: 0, prot: 0, carb: 0, kind: "plan", icon: icons[i] }); });
+          }
+          state.meals = updated.concat(logs);
+          state.planMeta.nutritionist = $("nutriNameInput").value.trim() || "Nutricionista CK Clinic";
+          state.planMeta.obs = $("nutriObsInput").value.trim();
+          state.planMeta.updated = new Date().toLocaleDateString("pt-BR");
+          renderMeals();
+          $("planSaveOk").textContent = "Plano salvo e já está valendo acima.";
+          setTimeout(function(){ $("planEdit").classList.remove("open"); }, 900);
+        });
+
+        /* ---------------- Barcode scanner (Open Food Facts, Desrotulando-style score) ---------------- */
+        var scanStream = null, scanTimer = null, scanBusy = false;
+        function stopScan(){
+          if (scanTimer){ clearInterval(scanTimer); scanTimer = null; }
+          if (scanStream){ scanStream.getTracks().forEach(function(t){ t.stop(); }); scanStream = null; }
+          $("scanVideoWrap").classList.remove("on");
+          $("scanStopBtn").style.display = "none";
+        }
+        function setScanStatus(msg){ $("scanStatus").textContent = msg; }
+        $("scanOpenBtn").addEventListener("click", function(){
+          var panel = $("scanPanel");
+          var opening = !panel.classList.contains("open");
+          panel.classList.toggle("open", opening);
+          $("scanOpenBtn").textContent = opening ? "Fechar scanner" : "Escanear código de barras";
+          if (!opening){ stopScan(); return; }
+          startCamera();
+        });
+        $("scanStopBtn").addEventListener("click", stopScan);
+        function startCamera(){
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+            setScanStatus("Este aparelho ou navegador não liberou a câmera aqui. Digite o código de barras abaixo que a busca funciona do mesmo jeito.");
+            return;
+          }
+          navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }).then(function(stream){
+            scanStream = stream;
+            var video = $("scanVideo");
+            video.srcObject = stream;
+            $("scanVideoWrap").classList.add("on");
+            $("scanStopBtn").style.display = "";
+            return video.play();
+          }).then(function(){
+            if (!("BarcodeDetector" in window)){
+              setScanStatus("Câmera aberta. Neste navegador a leitura automática não é suportada — digite o código de barras abaixo.");
+              return;
+            }
+            setScanStatus("Câmera aberta. Aponte para o código de barras do alimento…");
+            var detector = new window.BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a", "upc_e", "code_128"] });
+            scanTimer = setInterval(function(){
+              if (scanBusy || !$("scanVideo").videoWidth) return;
+              detector.detect($("scanVideo")).then(function(codes){
+                if (codes && codes.length && codes[0].rawValue){
+                  var code = String(codes[0].rawValue).replace(/\D/g, "");
+                  if (code.length >= 8){
+                    scanBusy = true;
+                    stopScan();
+                    $("barcodeInput").value = code;
+                    lookupBarcode(code);
+                  }
+                }
+              }).catch(function(){});
+            }, 600);
+          }).catch(function(){
+            setScanStatus("Não foi possível abrir a câmera (permissão negada ou câmera em uso). Digite o código de barras abaixo.");
+          });
+        }
+        $("barcodeSearchBtn").addEventListener("click", function(){
+          var code = $("barcodeInput").value.replace(/\D/g, "");
+          if (code.length < 8){ setScanStatus("Digite um código de barras válido, com pelo menos 8 números."); return; }
+          lookupBarcode(code);
+        });
+        function fmtNut(v, unit){
+          if (v === null || v === undefined || isNaN(v)) return "—";
+          var s = (Math.round(v * 10) / 10).toString().replace(".", ",");
+          return s + " " + unit;
+        }
+        function scoreProduct(n, nutriscore){
+          /* Score 0-100 in the Desrotulando style: starts from the Nutri-Score when
+             available and is adjusted by sugar, sodium, saturated fat, fiber and protein per 100 g. */
+          var base = { a: 88, b: 72, c: 52, d: 32, e: 14 }[nutriscore] ;
+          if (base === undefined) base = 55;
+          var pos = [], neg = [];
+          var sugar = n.sugars, sodium = (n.sodium !== undefined && n.sodium !== null) ? n.sodium : (n.salt ? n.salt / 2.5 : undefined);
+          var satFat = n.satFat, fiber = n.fiber, protein = n.protein, fat = n.fat, kcal = n.kcal;
+          if (fiber !== undefined && fiber >= 5){ base += 6; pos.push("Boa quantidade de fibra (" + fmtNut(fiber, "g") + " em 100 g), que ajuda na saciedade e no intestino."); }
+          else if (fiber !== undefined && fiber >= 3){ base += 3; pos.push("Tem fibra (" + fmtNut(fiber, "g") + " em 100 g), o que conta a favor."); }
+          else if (fiber !== undefined && fiber < 1){ base -= 3; neg.push("Quase nada de fibra (" + fmtNut(fiber, "g") + " em 100 g) — sacia pouco."); }
+          if (protein !== undefined && protein >= 10){ base += 5; pos.push("Boa proteína (" + fmtNut(protein, "g") + " em 100 g), importante para manter a massa magra."); }
+          else if (protein !== undefined && protein >= 5){ base += 2; pos.push("Tem alguma proteína (" + fmtNut(protein, "g") + " em 100 g)."); }
+          if (sugar !== undefined && sugar <= 2){ base += 3; pos.push("Pouco açúcar (" + fmtNut(sugar, "g") + " em 100 g)."); }
+          else if (sugar !== undefined && sugar > 15){ base -= 12; neg.push("Muito açúcar (" + fmtNut(sugar, "g") + " em 100 g) — pesa bastante na nota."); }
+          else if (sugar !== undefined && sugar > 5){ base -= 6; neg.push("Açúcar em quantidade moderada-alta (" + fmtNut(sugar, "g") + " em 100 g)."); }
+          if (sodium !== undefined && sodium <= 0.12){ base += 3; pos.push("Pouco sódio (" + fmtNut(sodium * 1000, "mg") + " em 100 g)."); }
+          else if (sodium !== undefined && sodium > 0.6){ base -= 10; neg.push("Muito sódio (" + fmtNut(sodium * 1000, "mg") + " em 100 g) — atenção à pressão e à retenção de líquido."); }
+          else if (sodium !== undefined && sodium > 0.3){ base -= 5; neg.push("Sódio em quantidade moderada-alta (" + fmtNut(sodium * 1000, "mg") + " em 100 g)."); }
+          if (satFat !== undefined && satFat > 5){ base -= 8; neg.push("Gordura saturada alta (" + fmtNut(satFat, "g") + " em 100 g)."); }
+          else if (satFat !== undefined && satFat <= 1.5){ base += 2; pos.push("Pouca gordura saturada (" + fmtNut(satFat, "g") + " em 100 g)."); }
+          if (kcal !== undefined && kcal > 450){ base -= 5; neg.push("Bem calórico (" + fmtNut(kcal, "kcal") + " em 100 g) — a porção precisa ser pequena."); }
+          else if (kcal !== undefined && kcal <= 120){ base += 2; pos.push("Poucas calorias por 100 g (" + fmtNut(kcal, "kcal") + "), fácil de encaixar no plano."); }
+          if (fat !== undefined && fat > 30){ base -= 4; neg.push("Muita gordura total (" + fmtNut(fat, "g") + " em 100 g)."); }
+          var score = Math.max(0, Math.min(100, Math.round(base)));
+          var level = score >= 70 ? "good" : score >= 40 ? "mid" : "bad";
+          var verdict = score >= 70 ? "Saudável" : score >= 40 ? "Moderado — com equilíbrio, cabe no plano" : "Pouco saudável";
+          if (!pos.length) pos.push("Nenhum ponto positivo de destaque nos dados deste produto.");
+          if (!neg.length) neg.push("Nenhum ponto negativo de destaque nos dados deste produto.");
+          var why = "A nota " + score + " vem principalmente " +
+            (neg.length && score < 70 ? "dos pontos negativos acima: eles puxam a nota para baixo. " : "do equilíbrio dos nutrientes acima. ") +
+            (score >= 70 ? "É um alimento que combina com o seu plano na maior parte dos dias." :
+             score >= 40 ? "Não precisa cortar de vez: o que define é a porção e a frequência. Na dúvida, mostre o produto ao nutricionista." :
+             "Para o seu objetivo, vale reservar para ocasiões raras e em porção pequena — e preferir as opções de nota maior no dia a dia.");
+          return { score: score, level: level, verdict: verdict, pos: pos, neg: neg, why: why };
+        }
+        function lookupBarcode(code){
+          scanBusy = true;
+          setScanStatus("Buscando o produto " + code + " na base pública Open Food Facts…");
+          var box = $("scanResult");
+          box.className = "scan-result";
+          box.innerHTML = "";
+          fetch("https://world.openfoodfacts.org/api/v2/product/" + encodeURIComponent(code) + ".json?fields=product_name,product_name_pt,brands,nutriscore_grade,nutriments,quantity")
+            .then(function(r){ return r.json(); })
+            .then(function(data){
+              scanBusy = false;
+              if (!data || data.status !== 1 || !data.product){
+                setScanStatus("Produto não encontrado nesta base pública para o código " + code + ". Confira os números e tente de novo, ou mostre a embalagem ao nutricionista.");
+                return;
+              }
+              var p = data.product;
+              var nm = p.nutriments || {};
+              function pick(){ for (var i = 0; i < arguments.length; i++){ if (nm[arguments[i]] !== undefined && nm[arguments[i]] !== null) return parseFloat(nm[arguments[i]]); } return undefined; }
+              var n = {
+                kcal: pick("energy-kcal_100g", "energy-kcal"),
+                sugar: pick("sugars_100g"),
+                fat: pick("fat_100g"),
+                satFat: pick("saturated-fat_100g"),
+                sodium: pick("sodium_100g"),
+                salt: pick("salt_100g"),
+                protein: pick("proteins_100g"),
+                fiber: pick("fiber_100g"),
+                carbs: pick("carbohydrates_100g")
+              };
+              if (n.sodium === undefined && n.salt !== undefined) n.sodium = n.salt / 2.5;
+              var res = scoreProduct(n, (p.nutriscore_grade || "").toLowerCase());
+              var name = p.product_name_pt || p.product_name || "Produto sem nome na base";
+              var brand = p.brands || "";
+              function li(items){ return items.map(function(t){ return "<li></li>"; }).join(""); }
+              box.innerHTML =
+                '<div class="prod"></div>' +
+                (brand ? '<div class="brand"></div>' : '') +
+                '<div class="score-row"><div class="score-circle ' + res.level + '"><b>' + res.score + '</b><span>de 100</span></div>' +
+                '<div class="score-verdict"><b></b><span>Nota calculada dos nutrientes por 100 g, no modelo do Desrotulando.</span></div></div>' +
+                '<div class="nutri-grid">' +
+                  '<div class="n"><b>' + fmtNut(n.kcal, "") + '</b><span>kcal / 100 g</span></div>' +
+                  '<div class="n"><b>' + fmtNut(n.sugar, "g") + '</b><span>açúcar</span></div>' +
+                  '<div class="n"><b>' + fmtNut(n.fat, "g") + '</b><span>gordura</span></div>' +
+                  '<div class="n"><b>' + fmtNut(n.sodium !== undefined ? n.sodium * 1000 : undefined, "mg") + '</b><span>sódio</span></div>' +
+                  '<div class="n"><b>' + fmtNut(n.protein, "g") + '</b><span>proteína</span></div>' +
+                  '<div class="n"><b>' + fmtNut(n.fiber, "g") + '</b><span>fibra</span></div>' +
+                '</div>' +
+                '<div class="points pos"><h5>Pontos positivos</h5><ul>' + li(res.pos) + '</ul></div>' +
+                '<div class="points neg"><h5>Pontos negativos</h5><ul>' + li(res.neg) + '</ul></div>' +
+                '<p class="why"></p>' +
+                '<p class="src"></p>';
+              box.querySelector(".prod").textContent = name;
+              if (brand) box.querySelector(".brand").textContent = brand;
+              box.querySelector(".score-verdict b").textContent = res.verdict;
+              var posLis = box.querySelectorAll(".points.pos li");
+              res.pos.forEach(function(t, i){ if (posLis[i]) posLis[i].textContent = t; });
+              var negLis = box.querySelectorAll(".points.neg li");
+              res.neg.forEach(function(t, i){ if (negLis[i]) negLis[i].textContent = t; });
+              box.querySelector(".why").textContent = res.why;
+              box.querySelector(".src").textContent = "Fonte: Open Food Facts (base pública e colaborativa) · código " + code + (p.quantity ? " · embalagem: " + p.quantity : "") + ". A nota é uma orientação simples e não substitui a avaliação do seu nutricionista.";
+              box.classList.add("show");
+              setScanStatus("Produto encontrado. Veja a nota e os pontos dele abaixo.");
+            })
+            .catch(function(){
+              scanBusy = false;
+              setScanStatus("Não foi possível buscar agora (sem conexão com a base pública). Confira a internet e tente de novo, ou digite o código novamente.");
+            });
+        }
 
         /* ---------------- Reminders ---------------- */
         function renderReminders(targetId){
@@ -955,9 +1617,9 @@
             var row = document.createElement("div");
             row.className = "appt";
             row.innerHTML = '<div class="date-box"><b>' + a.day + '</b><span>' + a.mon + '</span></div>' +
-              '<div class="a-info"><b></b><span></span><span class="tag ' + a.tagClass + '"></span></div>';
-            row.querySelector("b").textContent = a.title;
-            row.querySelector("span:not(.tag)").textContent = a.detail;
+              '<div class="a-info"><b class="a-title"></b><span class="a-detail"></span><span class="tag ' + a.tagClass + '"></span></div>';
+            row.querySelector(".a-title").textContent = a.title;
+            row.querySelector(".a-detail").textContent = a.detail;
             row.querySelector(".tag").textContent = a.tag;
             list.appendChild(row);
           });
@@ -974,8 +1636,8 @@
             row.className = "exam";
             row.innerHTML = '<div class="e-ic">' + ICONS.file + '</div>' +
               '<div class="e-info"><b></b><span></span><span class="result' + (e.warn ? " warn" : "") + '"></span></div>';
-            row.querySelector("b").textContent = e.name;
-            var spans = row.querySelectorAll("span");
+            row.querySelector(".e-info b").textContent = e.name;
+            var spans = row.querySelectorAll(".e-info span");
             spans[0].textContent = e.detail;
             spans[1].textContent = e.result;
             list.appendChild(row);
@@ -996,11 +1658,207 @@
             row.innerHTML = '<div class="a-ic" style="background:' + colorBg(a.color) + '"><span style="display:flex" class="aic">' + (ICONS[a.icon] || ICONS.cal) + '</span></div>' +
               '<div class="a-info"><b></b><span></span></div>';
             row.querySelector(".aic svg").style.stroke = colorFg(a.color);
-            row.querySelector("b").textContent = a.title;
-            row.querySelector("span:not(.aic)").textContent = a.detail;
+            row.querySelector(".a-info b").textContent = a.title;
+            row.querySelector(".a-info span").textContent = a.detail;
             list.appendChild(row);
           });
         }
+
+        /* ---------------- Habits ---------------- */
+        function renderHabits(){
+          var list = $("habitList");
+          if (!list) return;
+          list.innerHTML = "";
+          if (!state.habits.length){
+            list.innerHTML = '<div class="empty"><b>Sem hábitos definidos</b><p>A equipe define com você os hábitos do dia a dia.</p></div>';
+            $("habitProgress").textContent = "";
+            return;
+          }
+          state.habits.forEach(function(h, i){
+            var row = document.createElement("div");
+            row.className = "dose" + (h.done ? " done" : "");
+            row.innerHTML = '<div class="info"><b></b><span></span></div>' +
+              '<button class="check" aria-label="Marcar hábito como feito">' + ICONS.check + '</button>';
+            row.querySelector(".info b").textContent = h.name;
+            row.querySelector(".info span").textContent = h.detail;
+            row.querySelector(".check").addEventListener("click", function(){
+              state.habits[i].done = !state.habits[i].done;
+              renderHabits();
+            });
+            list.appendChild(row);
+          });
+          var done = state.habits.filter(function(h){ return h.done; }).length;
+          $("habitProgress").innerHTML = "<b>" + done + " de " + state.habits.length + "</b> hábitos feitos hoje";
+        }
+
+        /* ---------------- Training ---------------- */
+        function renderTraining(){
+          var list = $("exerciseList");
+          if (!list) return;
+          list.innerHTML = "";
+          var ex = state.workout ? state.workout.exercises : [];
+          if ($("workoutTitle")) $("workoutTitle").textContent = state.workout ? state.workout.title : "Treino de hoje";
+          if (!ex.length){
+            list.innerHTML = '<div class="empty"><b>Nenhum treino montado</b><p>Quando a equipe montar seu treino, os exercícios e séries aparecem aqui.</p></div>';
+            $("exerciseProgress").textContent = "";
+          } else {
+            ex.forEach(function(e, i){
+              var row = document.createElement("div");
+              row.className = "dose" + (e.done ? " done" : "");
+              row.innerHTML = '<div class="time">' + e.sets + '</div>' +
+                '<div class="info"><b></b><span></span></div>' +
+                '<button class="check" aria-label="Marcar exercício como feito">' + ICONS.check + '</button>';
+              row.querySelector(".info b").textContent = e.name;
+              row.querySelector(".info span").textContent = e.detail;
+              row.querySelector(".check").addEventListener("click", function(){
+                state.workout.exercises[i].done = !state.workout.exercises[i].done;
+                renderTraining();
+                var allDone = state.workout.exercises.every(function(x){ return x.done; });
+                $("workoutVal").textContent = allDone ? "Feito" : "Parcial";
+              });
+              list.appendChild(row);
+            });
+            var done = ex.filter(function(e){ return e.done; }).length;
+            $("exerciseProgress").innerHTML = "<b>" + done + " de " + ex.length + "</b> exercícios feitos hoje";
+          }
+          var wp = $("weekPlanList");
+          wp.innerHTML = "";
+          if (!state.weekPlan.length){
+            wp.innerHTML = '<div class="empty"><b>Sem plano semanal</b><p>O plano de treinos da semana aparece aqui.</p></div>';
+            return;
+          }
+          state.weekPlan.forEach(function(d){
+            var row = document.createElement("div");
+            row.className = "appt";
+            row.innerHTML = '<div class="date-box"><b style="font-size:14px">' + d.day + '</b></div>' +
+              '<div class="a-info"><b class="a-title"></b><span class="tag ' + d.tagClass + '"></span></div>';
+            row.querySelector(".a-title").textContent = d.what;
+            row.querySelector(".tag").textContent = d.tag;
+            wp.appendChild(row);
+          });
+        }
+
+        /* ---------------- Photos / goals / markers ---------------- */
+        var PERSON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.2"/><path d="M6.5 20.5c.8-3.4 2.9-5 5.5-5s4.7 1.6 5.5 5"/></svg>';
+        function renderPhotos(){
+          var grid = $("photoGrid");
+          if (!grid) return;
+          grid.innerHTML = "";
+          if (!state.photos.length){
+            grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><b>Sem fotos de evolução</b><p>Registre a primeira foto para acompanhar a mudança.</p></div>';
+            return;
+          }
+          state.photos.forEach(function(p){
+            var slot = document.createElement("div");
+            slot.className = "photo-slot";
+            slot.innerHTML = PERSON_SVG + "<b></b><span></span>";
+            slot.querySelector("b").textContent = p.label;
+            slot.querySelector("span").textContent = p.date + " · " + p.weight;
+            grid.appendChild(slot);
+          });
+        }
+        $("photoAddBtn").addEventListener("click", function(){
+          var today = new Date().toLocaleDateString("pt-BR");
+          state.photos = state.photos.filter(function(p){ return p.label !== "Atual"; });
+          state.photos.push({ label: "Atual", date: today, weight: fmt(currentWeight()) + " kg" });
+          renderPhotos();
+          $("photoAddBtn").textContent = "Foto de hoje registrada ✓";
+          setTimeout(function(){ $("photoAddBtn").textContent = "Registrar foto de hoje"; }, 1600);
+        });
+        function renderGoals(){
+          var w = $("goalsWeekly");
+          if (w){
+            w.innerHTML = "";
+            if (!state.goalsWeekly.length){
+              w.innerHTML = '<div class="empty"><b>Sem metas da semana</b><p>As metas semanais combinadas com a equipe aparecem aqui.</p></div>';
+            } else {
+              state.goalsWeekly.forEach(function(g){
+                var row = document.createElement("div");
+                row.className = "goal-row";
+                row.innerHTML = '<div class="g-top"><b></b><span></span></div><div class="progress-track"><div class="progress-fill" style="width:' + Math.min(100, g.cur / g.total * 100) + '%"></div></div>';
+                row.querySelector(".g-top b").textContent = g.name;
+                row.querySelector(".g-top span").textContent = g.label;
+                w.appendChild(row);
+              });
+            }
+          }
+          var l = $("goalsLong");
+          if (l){
+            l.innerHTML = "";
+            if (!state.goalsLong.length){
+              l.innerHTML = '<div class="empty"><b>Sem metas de longo prazo</b><p>As metas do seu ciclo de tratamento aparecem aqui.</p></div>';
+            } else {
+              state.goalsLong.forEach(function(g){
+                var row = document.createElement("div");
+                row.className = "goal-row";
+                row.innerHTML = '<div class="g-top"><b></b></div><small></small>';
+                row.querySelector(".g-top b").textContent = g.name;
+                row.querySelector("small").textContent = g.detail;
+                l.appendChild(row);
+              });
+            }
+          }
+        }
+        function renderMarkers(){
+          var list = $("markerList");
+          if (!list) return;
+          list.innerHTML = "";
+          if (!state.markers.length){
+            list.innerHTML = '<div class="empty"><b>Sem marcadores ainda</b><p>Depois dos primeiros exames, o painel de longevidade aparece aqui.</p></div>';
+            return;
+          }
+          state.markers.forEach(function(m){
+            var row = document.createElement("div");
+            row.className = "marker";
+            row.innerHTML = '<div class="mk-info"><b></b><span></span></div><div class="mk-val"></div><span class="tag ' + m.tagClass + '"></span>';
+            row.querySelector(".mk-info b").textContent = m.name;
+            row.querySelector(".mk-info span").textContent = m.meta;
+            row.querySelector(".mk-val").textContent = m.value;
+            row.querySelector(".tag").textContent = m.tag;
+            list.appendChild(row);
+          });
+        }
+
+        /* ---------------- Contents ---------------- */
+        function renderContents(){
+          var list = $("contentList");
+          if (!list) return;
+          list.innerHTML = "";
+          state.contents.forEach(function(c, i){
+            var btn = document.createElement("button");
+            btn.className = "content-card";
+            btn.innerHTML = '<div class="c-ic" style="background:' + colorBg(c.color) + '"><span style="display:flex" class="cic">' + (ICONS[c.icon] || ICONS.file) + '</span></div>' +
+              '<div class="c-info"><span class="theme-chip"></span><b></b><span></span></div>';
+            btn.querySelector(".cic svg").style.stroke = colorFg(c.color);
+            btn.querySelector(".theme-chip").textContent = c.theme;
+            btn.querySelector(".c-info b").textContent = c.title;
+            btn.querySelectorAll(".c-info span")[1].textContent = c.minutes + " · CK Clinic";
+            btn.addEventListener("click", function(){ openContent(i); });
+            list.appendChild(btn);
+          });
+        }
+        function openContent(i){
+          var c = state.contents[i];
+          if (!c) return;
+          $("readerTheme").textContent = c.theme;
+          $("readerTitle").textContent = c.title;
+          $("readerMeta").textContent = c.minutes + " · Conteúdo educativo CK Clinic";
+          var body = $("readerBody");
+          body.innerHTML = "";
+          c.body.split("\n\n").forEach(function(par){
+            var p = document.createElement("p");
+            p.textContent = par;
+            body.appendChild(p);
+          });
+          $("contentListCard").style.display = "none";
+          $("contentReader").classList.add("open");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        $("readerBackBtn").addEventListener("click", function(){
+          $("contentReader").classList.remove("open");
+          $("contentListCard").style.display = "";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
 
         /* ---------------- Summary for the doctor ---------------- */
         var summaryText = "";
@@ -1021,8 +1879,24 @@
             "• Água: " + state.water + " de 8 copos · Sono: " + $("sleepVal").textContent + " · Treino: " + $("workoutVal").textContent + "\n\n" +
             "INJETÁVEL\n" +
             "• " + $("injName").textContent + " — última: " + $("injLast").textContent + " · próxima: " + $("injNext").textContent + "\n\n" +
-            "PLANO ALIMENTAR\n" +
-            "• " + state.meals.length + " refeições no plano de hoje · " + $("macroKcal").textContent + " kcal previstas\n\n" +
+            "MEDIDAS E COMPOSIÇÃO CORPORAL\n" +
+            "• Cintura: " + $("waistVal").textContent + " · Quadril: " + ($("hipVal") ? $("hipVal").textContent : "—") + "\n" +
+            "• Gordura corporal: " + ($("fatVal") ? $("fatVal").textContent : "—") + " · Massa magra: " + ($("leanVal") ? $("leanVal").textContent : "—") + "\n\n" +
+            "TREINO\n" +
+            "• " + (state.workout ? state.workout.title : "Sem treino montado") + " — " +
+              (state.workout ? state.workout.exercises.filter(function(e){ return e.done; }).length + " de " + state.workout.exercises.length + " exercícios feitos hoje" : "—") + "\n" +
+            "• Frequência na semana: " + state.weekPlan.filter(function(d){ return d.tag === "Feito"; }).length + " dias concluídos\n\n" +
+            "SONO, ÁGUA E HÁBITOS\n" +
+            "• Sono: " + $("sleepVal").textContent + " · Água: " + state.water + " de 8 copos\n" +
+            "• Hábitos de hoje: " + state.habits.filter(function(h){ return h.done; }).length + " de " + state.habits.length + " feitos\n\n" +
+            "PLANO ALIMENTAR (nutricionista)\n" +
+            "• Plano de " + state.planMeta.nutritionist + ", atualizado em " + state.planMeta.updated + "\n" +
+            "• " + planMeals().length + " refeições no plano · " + $("macroKcal").textContent + " kcal · " + $("macroProt").textContent + " de proteína · " + $("macroCarb").textContent + " de carboidrato\n" +
+            (state.planMeta.obs ? "• Observações do nutricionista: " + state.planMeta.obs + "\n" : "") + "\n" +
+            "METAS\n" +
+            state.goalsLong.map(function(g){ return "• " + g.name + " (" + g.detail + ")"; }).join("\n") + "\n\n" +
+            "PAINEL DE LONGEVIDADE (últimos exames)\n" +
+            state.markers.map(function(m){ return "• " + m.name + ": " + m.value + " — " + m.tag.toLowerCase(); }).join("\n") + "\n\n" +
             "PRÓXIMO RETORNO\n" +
             "• 12/12/2026, às 09:00 — CK Clinic";
           var box = $("summaryBox");
@@ -1064,6 +1938,18 @@
           state.doses = [];
           state.supplements = [];
           state.meals = [];
+          state.planMeta = { nutritionist: "", updated: "—", obs: "" };
+          state.habits = [
+            { name: "Café da manhã com proteína", detail: "Começar o dia com proteína ajuda na saciedade", done: false },
+            { name: "Beber água ao longo do dia", detail: "Defina sua meta de água com a equipe", done: false },
+            { name: "Dormir em horário regular", detail: "Sono faz parte do tratamento", done: false }
+          ];
+          state.workout = null;
+          state.weekPlan = [];
+          state.photos = [];
+          state.goalsWeekly = [];
+          state.goalsLong = [];
+          state.markers = [];
           state.reminders = [
             { name: "Beber água", detail: "2 litros ao longo do dia", time: "Dia todo", color: "blue", icon: "drop" },
             { name: "Academia", detail: "Defina seus dias e horário de treino", time: "—", color: "green", icon: "dumbbell" },
@@ -1082,6 +1968,14 @@
           $("workoutVal").textContent = "—";
           $("waistVal").textContent = "—";
           $("waistDelta").textContent = "registre suas medidas";
+          if ($("waistVal2")) $("waistVal2").textContent = "—";
+          if ($("hipVal")) $("hipVal").textContent = "—";
+          if ($("fatVal")) $("fatVal").textContent = "—";
+          if ($("leanVal")) $("leanVal").textContent = "—";
+          if ($("sleepDetail")) $("sleepDetail").textContent = "—";
+          if ($("sleepNote")) $("sleepNote").textContent = "Meta: 7 a 9 horas por noite";
+          if ($("sleepBar")) $("sleepBar").style.width = "0%";
+          $("workoutVal").textContent = "—";
           $("macroKcal").textContent = "0";
           $("injName").textContent = "Nenhum injetável no plano";
           $("injNote").textContent = "Quando a clínica prescrever, ele aparece aqui";
@@ -1100,6 +1994,12 @@
           renderSupps();
           renderWater();
           renderMeals();
+          renderHabits();
+          renderTraining();
+          renderPhotos();
+          renderGoals();
+          renderMarkers();
+          renderContents();
           renderReminders("remList");
           renderReminders("remListAgenda");
           renderChart();
