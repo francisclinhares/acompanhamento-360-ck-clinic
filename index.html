@@ -492,6 +492,17 @@
       .points li{font-size:13px;line-height:1.5;padding:4px 0 4px 22px;position:relative}
       .points.pos li::before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:800}
       .points.neg li::before{content:"✕";position:absolute;left:2px;color:var(--red);font-weight:800}
+      .portion-line{font-size:12.5px;color:var(--ink-2);font-weight:700;margin-top:5px}
+      .tl-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+      .tl-chip{
+        display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;
+        background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 10px;
+      }
+      .tl-chip .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+      .tl-chip .dot.g{background:var(--green)}
+      .tl-chip .dot.a{background:var(--amber)}
+      .tl-chip .dot.r{background:var(--red)}
+      .tl-chip small{font-weight:700;color:var(--ink-2)}
 
       /* ---------- Habits / sleep / goals / markers ---------- */
       .progress-track{height:9px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin-top:8px}
@@ -1675,41 +1686,76 @@
           var s = (Math.round(v * 10) / 10).toString().replace(".", ",");
           return s + " " + unit;
         }
-        function scoreProduct(n, nutriscore){
-          /* Score 0-100 in the Desrotulando style: starts from the Nutri-Score when
-             available and is adjusted by sugar, sodium, saturated fat, fiber and protein per 100 g. */
-          var base = { a: 88, b: 72, c: 52, d: 32, e: 14 }[nutriscore] ;
+        function scoreProduct(n, nutriscore, sv, portionLabel){
+          /* Score 0-100 in the Desrotulando model, calculated inside the app:
+             starts from the Nutri-Score when available and is adjusted by the
+             nutrients of the portion (per 100 g when the label declares no
+             portion), listing the positive and negative points of the portion
+             and a plain-language reason for the score. No external link. */
+          var base = { a: 88, b: 72, c: 52, d: 32, e: 14 }[nutriscore];
           if (base === undefined) base = 55;
+          var usePortion = !!(sv && (sv.sugar !== undefined || sv.sodiumMg !== undefined || sv.kcal !== undefined));
+          var v = usePortion ? sv : {
+            sugar: n.sugar,
+            sodiumMg: n.sodium !== undefined ? n.sodium * 1000 : undefined,
+            satFat: n.satFat, fiber: n.fiber, protein: n.protein, fat: n.fat, kcal: n.kcal
+          };
+          var where = usePortion ? "na porção" : "em 100 g";
+          var T = usePortion ? {
+            fiberGood: 5, fiberOk: 2.5, fiberLow: 1, protGood: 10, protOk: 5,
+            sugarLow: 2, sugarMid: 10, sugarHigh: 20,
+            sodLow: 120, sodMid: 400, sodHigh: 800,
+            satLow: 2, satHigh: 5, kcalHigh: 400, kcalLow: 150, fatHigh: 20
+          } : {
+            fiberGood: 5, fiberOk: 3, fiberLow: 1, protGood: 10, protOk: 5,
+            sugarLow: 2, sugarMid: 5, sugarHigh: 15,
+            sodLow: 120, sodMid: 300, sodHigh: 600,
+            satLow: 1.5, satHigh: 5, kcalHigh: 450, kcalLow: 120, fatHigh: 30
+          };
+          var sugar = v.sugar, sodiumMg = v.sodiumMg, satFat = v.satFat, fiber = v.fiber, protein = v.protein, fat = v.fat, kcal = v.kcal;
           var pos = [], neg = [];
-          var sugar = n.sugars, sodium = (n.sodium !== undefined && n.sodium !== null) ? n.sodium : (n.salt ? n.salt / 2.5 : undefined);
-          var satFat = n.satFat, fiber = n.fiber, protein = n.protein, fat = n.fat, kcal = n.kcal;
-          if (fiber !== undefined && fiber >= 5){ base += 6; pos.push("Boa quantidade de fibra (" + fmtNut(fiber, "g") + " em 100 g), que ajuda na saciedade e no intestino."); }
-          else if (fiber !== undefined && fiber >= 3){ base += 3; pos.push("Tem fibra (" + fmtNut(fiber, "g") + " em 100 g), o que conta a favor."); }
-          else if (fiber !== undefined && fiber < 1){ base -= 3; neg.push("Quase nada de fibra (" + fmtNut(fiber, "g") + " em 100 g) — sacia pouco."); }
-          if (protein !== undefined && protein >= 10){ base += 5; pos.push("Boa proteína (" + fmtNut(protein, "g") + " em 100 g), importante para manter a massa magra."); }
-          else if (protein !== undefined && protein >= 5){ base += 2; pos.push("Tem alguma proteína (" + fmtNut(protein, "g") + " em 100 g)."); }
-          if (sugar !== undefined && sugar <= 2){ base += 3; pos.push("Pouco açúcar (" + fmtNut(sugar, "g") + " em 100 g)."); }
-          else if (sugar !== undefined && sugar > 15){ base -= 12; neg.push("Muito açúcar (" + fmtNut(sugar, "g") + " em 100 g) — pesa bastante na nota."); }
-          else if (sugar !== undefined && sugar > 5){ base -= 6; neg.push("Açúcar em quantidade moderada-alta (" + fmtNut(sugar, "g") + " em 100 g)."); }
-          if (sodium !== undefined && sodium <= 0.12){ base += 3; pos.push("Pouco sódio (" + fmtNut(sodium * 1000, "mg") + " em 100 g)."); }
-          else if (sodium !== undefined && sodium > 0.6){ base -= 10; neg.push("Muito sódio (" + fmtNut(sodium * 1000, "mg") + " em 100 g) — atenção à pressão e à retenção de líquido."); }
-          else if (sodium !== undefined && sodium > 0.3){ base -= 5; neg.push("Sódio em quantidade moderada-alta (" + fmtNut(sodium * 1000, "mg") + " em 100 g)."); }
-          if (satFat !== undefined && satFat > 5){ base -= 8; neg.push("Gordura saturada alta (" + fmtNut(satFat, "g") + " em 100 g)."); }
-          else if (satFat !== undefined && satFat <= 1.5){ base += 2; pos.push("Pouca gordura saturada (" + fmtNut(satFat, "g") + " em 100 g)."); }
-          if (kcal !== undefined && kcal > 450){ base -= 5; neg.push("Bem calórico (" + fmtNut(kcal, "kcal") + " em 100 g) — a porção precisa ser pequena."); }
-          else if (kcal !== undefined && kcal <= 120){ base += 2; pos.push("Poucas calorias por 100 g (" + fmtNut(kcal, "kcal") + "), fácil de encaixar no plano."); }
-          if (fat !== undefined && fat > 30){ base -= 4; neg.push("Muita gordura total (" + fmtNut(fat, "g") + " em 100 g)."); }
+          if (fiber !== undefined && fiber >= T.fiberGood){ base += 6; pos.push("Boa quantidade de fibra (" + fmtNut(fiber, "g") + " " + where + "), que ajuda na saciedade e no intestino."); }
+          else if (fiber !== undefined && fiber >= T.fiberOk){ base += 3; pos.push("Tem fibra (" + fmtNut(fiber, "g") + " " + where + "), o que conta a favor."); }
+          else if (fiber !== undefined && fiber < T.fiberLow){ base -= 3; neg.push("Quase nada de fibra (" + fmtNut(fiber, "g") + " " + where + ") — sacia pouco."); }
+          if (protein !== undefined && protein >= T.protGood){ base += 5; pos.push("Boa proteína (" + fmtNut(protein, "g") + " " + where + "), importante para manter a massa magra."); }
+          else if (protein !== undefined && protein >= T.protOk){ base += 2; pos.push("Tem alguma proteína (" + fmtNut(protein, "g") + " " + where + ")."); }
+          if (sugar !== undefined && sugar <= T.sugarLow){ base += 3; pos.push("Pouco açúcar (" + fmtNut(sugar, "g") + " " + where + ")."); }
+          else if (sugar !== undefined && sugar > T.sugarHigh){ base -= 12; neg.push("Muito açúcar (" + fmtNut(sugar, "g") + " " + where + ") — pesa bastante na nota."); }
+          else if (sugar !== undefined && sugar > T.sugarMid){ base -= 6; neg.push("Açúcar em quantidade moderada-alta (" + fmtNut(sugar, "g") + " " + where + ")."); }
+          if (sodiumMg !== undefined && sodiumMg <= T.sodLow){ base += 3; pos.push("Pouco sódio (" + fmtNut(sodiumMg, "mg") + " " + where + ")."); }
+          else if (sodiumMg !== undefined && sodiumMg > T.sodHigh){ base -= 10; neg.push("Muito sódio (" + fmtNut(sodiumMg, "mg") + " " + where + ") — atenção à pressão e à retenção de líquido."); }
+          else if (sodiumMg !== undefined && sodiumMg > T.sodMid){ base -= 5; neg.push("Sódio em quantidade moderada-alta (" + fmtNut(sodiumMg, "mg") + " " + where + ")."); }
+          if (satFat !== undefined && satFat > T.satHigh){ base -= 8; neg.push("Gordura saturada alta (" + fmtNut(satFat, "g") + " " + where + ")."); }
+          else if (satFat !== undefined && satFat <= T.satLow){ base += 2; pos.push("Pouca gordura saturada (" + fmtNut(satFat, "g") + " " + where + ")."); }
+          if (kcal !== undefined && kcal > T.kcalHigh){ base -= 5; neg.push("Bem calórico (" + fmtNut(kcal, "kcal") + " " + where + ") — a porção precisa ser pequena."); }
+          else if (kcal !== undefined && kcal <= T.kcalLow && (sugar === undefined || sugar <= T.sugarMid)){ base += 2; pos.push("Poucas calorias " + where + " (" + fmtNut(kcal, "kcal") + "), fácil de encaixar no plano."); }
+          if (fat !== undefined && fat > T.fatHigh){ base -= 4; neg.push("Muita gordura total (" + fmtNut(fat, "g") + " " + where + ")."); }
           var score = Math.max(0, Math.min(100, Math.round(base)));
           var level = score >= 70 ? "good" : score >= 40 ? "mid" : "bad";
           var verdict = score >= 70 ? "Saudável" : score >= 40 ? "Moderado — com equilíbrio, cabe no plano" : "Pouco saudável";
           if (!pos.length) pos.push("Nenhum ponto positivo de destaque nos dados deste produto.");
           if (!neg.length) neg.push("Nenhum ponto negativo de destaque nos dados deste produto.");
           var why = "A nota " + score + " vem principalmente " +
-            (neg.length && score < 70 ? "dos pontos negativos acima: eles puxam a nota para baixo. " : "do equilíbrio dos nutrientes acima. ") +
+            (score < 70 ? "dos pontos negativos acima: eles puxam a nota para baixo. " : "do equilíbrio dos nutrientes " + where + ". ") +
             (score >= 70 ? "É um alimento que combina com o seu plano na maior parte dos dias." :
              score >= 40 ? "Não precisa cortar de vez: o que define é a porção e a frequência. Na dúvida, mostre o produto ao nutricionista." :
              "Para o seu objetivo, vale reservar para ocasiões raras e em porção pequena — e preferir as opções de nota maior no dia a dia.");
-          return { score: score, level: level, verdict: verdict, pos: pos, neg: neg, why: why };
+          /* Traffic-light chips (semáforo), the Desrotulando signature */
+          function lowLight(val, g, a){ if (val === undefined) return null; return val <= g ? "g" : val <= a ? "a" : "r"; }
+          function highLight(val, g, a){ if (val === undefined) return null; if (val >= g) return "g"; if (val > 0) return "a"; return "r"; }
+          var LT = usePortion ? { sugar: [5, 15], sod: [200, 600], sat: [2, 6], fib: [3, 1.5], prot: [10, 5] }
+                              : { sugar: [5, 22.5], sod: [120, 600], sat: [1.5, 5], fib: [6, 3], prot: [10, 5] };
+          var lights = [];
+          var lc;
+          lc = lowLight(sugar, LT.sugar[0], LT.sugar[1]); if (lc) lights.push({ label: "Açúcar", val: fmtNut(sugar, "g"), level: lc });
+          lc = lowLight(sodiumMg, LT.sod[0], LT.sod[1]); if (lc) lights.push({ label: "Sódio", val: fmtNut(sodiumMg, "mg"), level: lc });
+          lc = lowLight(satFat, LT.sat[0], LT.sat[1]); if (lc) lights.push({ label: "Gord. saturada", val: fmtNut(satFat, "g"), level: lc });
+          lc = highLight(fiber, LT.fib[0], LT.fib[1]); if (lc) lights.push({ label: "Fibras", val: fmtNut(fiber, "g"), level: lc });
+          lc = highLight(protein, LT.prot[0], LT.prot[1]); if (lc) lights.push({ label: "Proteína", val: fmtNut(protein, "g"), level: lc });
+          var basis = usePortion
+            ? "Nota calculada dos nutrientes da porção" + (portionLabel ? " (" + portionLabel + ")" : "") + ", no modelo do Desrotulando."
+            : "Nota calculada dos nutrientes por 100 g, no modelo do Desrotulando.";
+          return { score: score, level: level, verdict: verdict, pos: pos, neg: neg, why: why, lights: lights, basis: basis, usePortion: usePortion };
         }
         function lookupBarcode(code){
           scanBusy = true;
@@ -1717,7 +1763,7 @@
           var box = $("scanResult");
           box.className = "scan-result";
           box.innerHTML = "";
-          fetch("https://world.openfoodfacts.org/api/v2/product/" + encodeURIComponent(code) + ".json?fields=product_name,product_name_pt,brands,nutriscore_grade,nutriments,quantity")
+          fetch("https://world.openfoodfacts.org/api/v2/product/" + encodeURIComponent(code) + ".json?fields=product_name,product_name_pt,brands,nutriscore_grade,nutriments,quantity,serving_size,serving_quantity")
             .then(function(r){ return r.json(); })
             .then(function(data){
               scanBusy = false;
@@ -1740,22 +1786,63 @@
                 carbs: pick("carbohydrates_100g")
               };
               if (n.sodium === undefined && n.salt !== undefined) n.sodium = n.salt / 2.5;
-              var res = scoreProduct(n, (p.nutriscore_grade || "").toLowerCase());
+              /* Per-portion nutrients: prefer the label's *_serving values and
+                 fall back to scaling the per-100 g values by the portion size. */
+              var servingG = parseFloat(p.serving_quantity);
+              function pickS(servingKey, per100Key){
+                var s = pick(servingKey);
+                if (s !== undefined) return s;
+                var per100 = pick(per100Key);
+                if (per100 !== undefined && servingG > 0) return per100 * servingG / 100;
+                return undefined;
+              }
+              var svSodiumG = pickS("sodium_serving", "sodium_100g");
+              if (svSodiumG === undefined){
+                var svSaltG = pickS("salt_serving", "salt_100g");
+                if (svSaltG !== undefined) svSodiumG = svSaltG / 2.5;
+              }
+              var sv = {
+                sugar: pickS("sugars_serving", "sugars_100g"),
+                satFat: pickS("saturated-fat_serving", "saturated-fat_100g"),
+                fiber: pickS("fiber_serving", "fiber_100g"),
+                protein: pickS("proteins_serving", "proteins_100g"),
+                fat: pickS("fat_serving", "fat_100g"),
+                kcal: pickS("energy-kcal_serving", "energy-kcal"),
+                sodiumMg: svSodiumG !== undefined ? svSodiumG * 1000 : undefined
+              };
+              if (sv.sugar === undefined && sv.sodiumMg === undefined && sv.kcal === undefined) sv = null;
+              var portionLabel = p.serving_size || (servingG > 0 ? String(servingG).replace(".", ",") + " g" : "");
+              var res = scoreProduct(n, (p.nutriscore_grade || "").toLowerCase(), sv, portionLabel);
               var name = p.product_name_pt || p.product_name || "Produto sem nome na base";
               var brand = p.brands || "";
               function li(items){ return items.map(function(t){ return "<li></li>"; }).join(""); }
+              var tlHtml = "";
+              if (res.lights && res.lights.length){
+                tlHtml = '<div class="tl-row">' + res.lights.map(function(l){
+                  return '<span class="tl-chip"><span class="dot ' + l.level + '"></span>' + l.label + ' <small>' + l.val + '</small></span>';
+                }).join("") + '</div>';
+              }
+              var gv = (res.usePortion && sv) ? {
+                kcal: sv.kcal, sugar: sv.sugar, fat: sv.fat, sodiumMg: sv.sodiumMg, protein: sv.protein, fiber: sv.fiber
+              } : {
+                kcal: n.kcal, sugar: n.sugar, fat: n.fat,
+                sodiumMg: n.sodium !== undefined ? n.sodium * 1000 : undefined, protein: n.protein, fiber: n.fiber
+              };
+              var gUnit = res.usePortion ? "/ porção" : "/ 100 g";
               box.innerHTML =
                 '<div class="prod"></div>' +
                 (brand ? '<div class="brand"></div>' : '') +
+                (portionLabel ? '<div class="portion-line"></div>' : '') +
                 '<div class="score-row"><div class="score-circle ' + res.level + '"><b>' + res.score + '</b><span>de 100</span></div>' +
-                '<div class="score-verdict"><b></b><span>Nota calculada dos nutrientes por 100 g, no modelo do Desrotulando.</span></div></div>' +
+                '<div class="score-verdict"><b></b><span class="basis"></span></div></div>' +
+                tlHtml +
                 '<div class="nutri-grid">' +
-                  '<div class="n"><b>' + fmtNut(n.kcal, "") + '</b><span>kcal / 100 g</span></div>' +
-                  '<div class="n"><b>' + fmtNut(n.sugar, "g") + '</b><span>açúcar</span></div>' +
-                  '<div class="n"><b>' + fmtNut(n.fat, "g") + '</b><span>gordura</span></div>' +
-                  '<div class="n"><b>' + fmtNut(n.sodium !== undefined ? n.sodium * 1000 : undefined, "mg") + '</b><span>sódio</span></div>' +
-                  '<div class="n"><b>' + fmtNut(n.protein, "g") + '</b><span>proteína</span></div>' +
-                  '<div class="n"><b>' + fmtNut(n.fiber, "g") + '</b><span>fibra</span></div>' +
+                  '<div class="n"><b>' + fmtNut(gv.kcal, "") + '</b><span>kcal ' + gUnit + '</span></div>' +
+                  '<div class="n"><b>' + fmtNut(gv.sugar, "g") + '</b><span>açúcar</span></div>' +
+                  '<div class="n"><b>' + fmtNut(gv.fat, "g") + '</b><span>gordura</span></div>' +
+                  '<div class="n"><b>' + fmtNut(gv.sodiumMg, "mg") + '</b><span>sódio</span></div>' +
+                  '<div class="n"><b>' + fmtNut(gv.protein, "g") + '</b><span>proteína</span></div>' +
+                  '<div class="n"><b>' + fmtNut(gv.fiber, "g") + '</b><span>fibra</span></div>' +
                 '</div>' +
                 '<div class="points pos"><h5>Pontos positivos</h5><ul>' + li(res.pos) + '</ul></div>' +
                 '<div class="points neg"><h5>Pontos negativos</h5><ul>' + li(res.neg) + '</ul></div>' +
@@ -1764,6 +1851,9 @@
               box.querySelector(".prod").textContent = name;
               if (brand) box.querySelector(".brand").textContent = brand;
               box.querySelector(".score-verdict b").textContent = res.verdict;
+              box.querySelector(".score-verdict .basis").textContent = res.basis;
+              var plEl = box.querySelector(".portion-line");
+              if (plEl) plEl.textContent = "Porção da embalagem: " + portionLabel + (res.usePortion ? " · a nota avalia esta porção" : "");
               var posLis = box.querySelectorAll(".points.pos li");
               res.pos.forEach(function(t, i){ if (posLis[i]) posLis[i].textContent = t; });
               var negLis = box.querySelectorAll(".points.neg li");
