@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Acompanhamento 360 - CK Clinic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#eef2f0;
+        --bg-grad:#e7efec;
+        --surface:#ffffff;
+        --surface-2:#f4f7f5;
+        --ink:#12211a;
+        --ink-2:#4c5f55;
+        --ink-3:#84958b;
+        --line:#e2eae5;
+        --green:#0d7a4c;
+        --green-deep:#0a5c39;
+        --green-soft:#e3f3ea;
+        --green-mid:#35b57c;
+        --amber:#b97a12;
+        --amber-soft:#fdf1dc;
+        --red:#c2402e;
+        --red-soft:#fdeae6;
+        --blue:#2b6cb0;
+        --blue-soft:#e4eefa;
+        --shadow:0 10px 30px rgba(16,52,36,.08);
+        --shadow-sm:0 4px 14px rgba(16,52,36,.07);
+        --radius:22px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0d1512;
+          --bg-grad:#0a100d;
+          --surface:#16211c;
+          --surface-2:#1c2a23;
+          --ink:#eef5f1;
+          --ink-2:#a9bcb1;
+          --ink-3:#71857a;
+          --line:#26362e;
+          --green:#2fbb7f;
+          --green-deep:#0e3d27;
+          --green-soft:#173527;
+          --amber:#e5a83d;
+          --amber-soft:#3a2c12;
+          --red:#e0705f;
+          --red-soft:#3d1f19;
+          --blue:#6ea8dd;
+          --blue-soft:#1d2f45;
+          --shadow:0 10px 30px rgba(0,0,0,.35);
+          --shadow-sm:0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      *{box-sizing:border-box}
+      html,body{margin:0;padding:0}
+      body{
+        font-family:"Manrope",system-ui,-apple-system,sans-serif;
+        background:linear-gradient(180deg,var(--bg) 0%,var(--bg-grad) 100%);
+        color:var(--ink);
+        min-height:100vh;
+        -webkit-font-smoothing:antialiased;
+      }
+      button,[role="button"],select,input,summary{min-height:2.25rem}
+      button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+      .app{max-width:440px;margin:0 auto;padding:0 16px 120px;position:relative}
+      @media (min-width:520px){
+        .app{padding-top:18px}
+      }
+
+      /* ---------- Header ---------- */
+      .topbar{display:flex;align-items:center;gap:12px;padding:18px 2px 6px}
+      .avatar{
+        width:48px;height:48px;border-radius:16px;flex:0 0 auto;
+        background:linear-gradient(135deg,var(--green),var(--green-mid));
+        color:#fff;display:flex;align-items:center;justify-content:center;
+        font-family:"Sora",sans-serif;font-weight:700;font-size:17px;
+        box-shadow:var(--shadow-sm);
+      }
+      .topbar .who{flex:1;min-width:0}
+      .topbar .hello{font-size:13px;color:var(--ink-2);font-weight:600}
+      .topbar .name{font-family:"Sora",sans-serif;font-size:19px;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .clinic-chip{
+        display:inline-flex;align-items:center;gap:6px;margin-top:3px;
+        font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+        color:var(--green);background:var(--green-soft);padding:3px 9px;border-radius:999px;
+      }
+      .clinic-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--green-mid)}
+      .bell{
+        width:44px;height:44px;border-radius:14px;background:var(--surface);
+        display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm);
+        position:relative;flex:0 0 auto;
+      }
+      .bell svg{width:21px;height:21px;stroke:var(--ink)}
+      .bell .badge{
+        position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;
+        background:var(--red);border:2px solid var(--surface);
+      }
+
+      /* ---------- Address / brand strip ---------- */
+      .brand-strip{
+        margin-top:14px;background:var(--surface);border:1px solid var(--line);
+        border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px;
+        box-shadow:var(--shadow-sm);
+      }
+      .brand-strip .mark{
+        font-family:"Sora",sans-serif;font-weight:800;font-size:15px;color:var(--ink);
+        white-space:nowrap;
+      }
+      .brand-strip .mark span{color:var(--green)}
+      .brand-strip .addr{
+        margin-left:auto;text-align:right;font-size:12.5px;line-height:1.35;color:var(--ink-2);font-weight:600;
+      }
+      .brand-strip .addr strong{display:block;color:var(--green);font-size:14px;font-weight:800}
+
+      /* ---------- Demo banner ---------- */
+      .demo-banner{
+        margin-top:12px;border-radius:16px;padding:13px 14px;
+        background:var(--amber-soft);border:1px solid rgba(185,122,18,.25);
+        display:flex;gap:11px;align-items:flex-start;
+      }
+      .demo-banner svg{width:20px;height:20px;flex:0 0 auto;margin-top:1px;stroke:var(--amber)}
+      .demo-banner p{margin:0;font-size:13px;line-height:1.45;color:var(--ink)}
+      .demo-banner p strong{font-weight:800}
+      .demo-banner .clear-btn{
+        margin-top:9px;background:var(--amber);color:#fff;font-weight:800;font-size:13px;
+        padding:9px 16px;border-radius:999px;min-height:38px;
+      }
+      .demo-banner.hidden{display:none}
+
+      /* ---------- Cards ---------- */
+      .card{
+        background:var(--surface);border-radius:var(--radius);
+        box-shadow:var(--shadow-sm);padding:18px;margin-top:14px;
+        border:1px solid var(--line);
+      }
+      .card h3{
+        margin:0 0 4px;font-family:"Sora",sans-serif;font-size:16px;font-weight:700;
+        display:flex;align-items:center;gap:8px;
+      }
+      .card h3 svg{width:19px;height:19px;stroke:var(--green)}
+      .card .sub{font-size:13px;color:var(--ink-2);margin:0 0 12px;line-height:1.45}
+      .section-title{
+        font-family:"Sora",sans-serif;font-size:17px;font-weight:700;margin:22px 2px 0;
+        display:flex;align-items:center;justify-content:space-between;
+      }
+      .section-title small{font-family:"Manrope",sans-serif;font-size:12.5px;color:var(--green);font-weight:800}
+
+      /* ---------- Hero ---------- */
+      .hero{
+        margin-top:14px;border-radius:26px;padding:20px;color:#fff;position:relative;overflow:hidden;
+        background:linear-gradient(135deg,#0a5c39 0%,#0d7a4c 55%,#12935e 100%);
+        box-shadow:0 16px 34px rgba(10,92,57,.32);
+      }
+      .hero::after{
+        content:"";position:absolute;right:-50px;top:-60px;width:190px;height:190px;border-radius:50%;
+        background:rgba(255,255,255,.08);
+      }
+      .hero .kicker{font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;opacity:.85}
+      .hero-row{display:flex;align-items:center;gap:18px;margin-top:10px;position:relative;z-index:1}
+      .ring-wrap{position:relative;width:118px;height:118px;flex:0 0 auto}
+      .ring-wrap svg{transform:rotate(-90deg)}
+      .ring-bg{stroke:rgba(255,255,255,.22)}
+      .ring-fg{stroke:#fff;stroke-linecap:round;transition:stroke-dashoffset .8s ease}
+      .ring-center{
+        position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      }
+      .ring-center .pct{font-family:"Sora",sans-serif;font-size:24px;font-weight:800;line-height:1}
+      .ring-center .lbl{font-size:10.5px;font-weight:700;opacity:.85;margin-top:3px}
+      .hero-nums{flex:1;min-width:0}
+      .hero-nums .now{font-family:"Sora",sans-serif;font-size:32px;font-weight:800;line-height:1}
+      .hero-nums .now small{font-size:15px;font-weight:700;opacity:.85}
+      .hero-nums .goal{font-size:13px;opacity:.9;margin-top:4px;font-weight:600}
+      .hero-stats{display:flex;gap:8px;margin-top:14px;position:relative;z-index:1}
+      .hero-stats .hs{
+        flex:1;background:rgba(255,255,255,.14);border-radius:14px;padding:9px 10px;text-align:center;
+      }
+      .hero-stats .hs b{display:block;font-family:"Sora",sans-serif;font-size:15px;font-weight:800}
+      .hero-stats .hs span{font-size:10.5px;font-weight:700;opacity:.85}
+
+      /* ---------- Dose list ---------- */
+      .dose{
+        display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);
+      }
+      .dose:last-child{border-bottom:none;padding-bottom:2px}
+      .dose .time{
+        flex:0 0 auto;width:52px;text-align:center;background:var(--surface-2);
+        border-radius:12px;padding:7px 0;font-weight:800;font-size:13px;color:var(--ink);
+      }
+      .dose .info{flex:1;min-width:0}
+      .dose .info b{display:block;font-size:14.5px;font-weight:800;line-height:1.25}
+      .dose .info span{font-size:12.5px;color:var(--ink-2);font-weight:600}
+      .dose .check{
+        flex:0 0 auto;width:38px;height:38px;border-radius:50%;min-height:38px;
+        border:2px solid var(--line);display:flex;align-items:center;justify-content:center;
+        transition:all .2s;
+      }
+      .dose .check svg{width:18px;height:18px;stroke:#fff;opacity:0;transform:scale(.5);transition:all .2s}
+      .dose.done .check{background:var(--green);border-color:var(--green)}
+      .dose.done .check svg{opacity:1;transform:scale(1)}
+      .dose.done .info b{color:var(--ink-3);text-decoration:line-through}
+      .dose-progress{font-size:12.5px;color:var(--ink-2);font-weight:700;margin-top:10px}
+      .dose-progress b{color:var(--green)}
+
+      /* ---------- Quick stats ---------- */
+      .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+      .quick .q{
+        background:var(--surface);border:1px solid var(--line);border-radius:18px;
+        padding:13px 10px;text-align:center;box-shadow:var(--shadow-sm);
+      }
+      .quick .q .ic{
+        width:36px;height:36px;margin:0 auto 7px;border-radius:12px;
+        display:flex;align-items:center;justify-content:center;
+      }
+      .quick .q .ic svg{width:19px;height:19px}
+      .quick .q b{display:block;font-family:"Sora",sans-serif;font-size:16px;font-weight:800;line-height:1.1}
+      .quick .q span{font-size:11px;color:var(--ink-2);font-weight:700}
+      .ic-blue{background:var(--blue-soft)} .ic-blue svg{stroke:var(--blue)}
+      .ic-green{background:var(--green-soft)} .ic-green svg{stroke:var(--green)}
+      .ic-amber{background:var(--amber-soft)} .ic-amber svg{stroke:var(--amber)}
+      .water-btns{display:flex;gap:6px;justify-content:center;margin-top:8px}
+      .water-btns button{
+        width:32px;height:32px;min-height:32px;border-radius:50%;background:var(--surface-2);
+        font-weight:800;font-size:16px;color:var(--blue);border:1px solid var(--line);
+        display:flex;align-items:center;justify-content:center;
+      }
+
+      /* ---------- Meals / nutrition ---------- */
+      .meal{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+      .meal:last-child{border-bottom:none;padding-bottom:2px}
+      .meal .m-ic{
+        width:40px;height:40px;flex:0 0 auto;border-radius:13px;background:var(--green-soft);
+        display:flex;align-items:center;justify-content:center;
+      }
+      .meal .m-ic svg{width:20px;height:20px;stroke:var(--green)}
+      .meal .m-info{flex:1;min-width:0}
+      .meal .m-info b{font-size:14px;font-weight:800;display:block}
+      .meal .m-info span{font-size:12.5px;color:var(--ink-2);font-weight:600;line-height:1.4;display:block}
+      .meal .kcal{font-size:12px;font-weight:800;color:var(--green);white-space:nowrap}
+      .macro-row{display:flex;gap:8px;margin-top:12px}
+      .macro{flex:1;background:var(--surface-2);border-radius:13px;padding:9px;text-align:center}
+      .macro b{display:block;font-size:14px;font-weight:800}
+      .macro span{font-size:10.5px;color:var(--ink-2);font-weight:700}
+      .add-row{display:flex;gap:8px;margin-top:13px}
+      .add-row input{
+        flex:1;min-width:0;border:1.5px solid var(--line);border-radius:999px;
+        padding:10px 15px;font-family:inherit;font-size:14px;background:var(--surface);color:var(--ink);
+      }
+      .add-row input:focus{outline:none;border-color:var(--green)}
+      .pill-btn{
+        background:var(--green);color:#fff;font-weight:800;font-size:13.5px;
+        padding:10px 18px;border-radius:999px;min-height:42px;white-space:nowrap;
+      }
+      .pill-btn.ghost{background:var(--green-soft);color:var(--green)}
+      .pill-btn:active{transform:scale(.97)}
+
+      /* ---------- Injectable ---------- */
+      .inj-head{display:flex;align-items:center;gap:13px}
+      .inj-head .syr{
+        width:46px;height:46px;border-radius:15px;background:var(--blue-soft);
+        display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+      }
+      .inj-head .syr svg{width:23px;height:23px;stroke:var(--blue)}
+      .inj-head b{font-size:15.5px;font-weight:800;display:block}
+      .inj-head span{font-size:12.5px;color:var(--ink-2);font-weight:600}
+      .inj-dates{display:flex;gap:8px;margin-top:13px}
+      .inj-dates .d{flex:1;background:var(--surface-2);border-radius:13px;padding:10px 12px}
+      .inj-dates .d span{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);display:block}
+      .inj-dates .d b{font-size:14.5px;font-weight:800}
+      .inj .pill-btn{width:100%;margin-top:13px}
+      .inj .pill-btn.applied{background:var(--surface-2);color:var(--green)}
+
+      /* ---------- Reminders ---------- */
+      .rem{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+      .rem:last-child{border-bottom:none;padding-bottom:2px}
+      .rem .r-ic{width:38px;height:38px;flex:0 0 auto;border-radius:12px;display:flex;align-items:center;justify-content:center}
+      .rem .r-ic svg{width:19px;height:19px}
+      .rem .r-info{flex:1;min-width:0}
+      .rem .r-info b{font-size:14px;font-weight:800;display:block}
+      .rem .r-info span{font-size:12.5px;color:var(--ink-2);font-weight:600}
+      .rem .r-time{font-weight:800;font-size:13.5px;color:var(--ink)}
+
+      /* ---------- Chart ---------- */
+      .chart-wrap{margin-top:6px}
+      .chart-wrap svg{width:100%;height:auto;display:block}
+      .weigh-row{
+        display:flex;align-items:center;justify-content:space-between;
+        padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;
+      }
+      .weigh-row:last-child{border-bottom:none}
+      .weigh-row .d{color:var(--ink-2);font-weight:600}
+      .weigh-row .w{font-weight:800;font-family:"Sora",sans-serif}
+      .weigh-row .delta{font-size:12px;font-weight:800;color:var(--green);background:var(--green-soft);padding:3px 9px;border-radius:999px}
+      .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+      .stat-grid .sg{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow-sm)}
+      .stat-grid .sg span{font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);display:block}
+      .stat-grid .sg b{font-family:"Sora",sans-serif;font-size:21px;font-weight:800;display:block;margin-top:3px}
+      .stat-grid .sg small{font-size:12px;color:var(--green);font-weight:800}
+
+      /* ---------- Agenda ---------- */
+      .appt{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+      .appt:last-child{border-bottom:none;padding-bottom:2px}
+      .appt .date-box{
+        flex:0 0 auto;width:54px;text-align:center;background:var(--green-soft);
+        border-radius:15px;padding:8px 0;
+      }
+      .appt .date-box b{display:block;font-family:"Sora",sans-serif;font-size:19px;font-weight:800;color:var(--green);line-height:1}
+      .appt .date-box span{font-size:10.5px;font-weight:800;text-transform:uppercase;color:var(--green);letter-spacing:.05em}
+      .appt .a-info{flex:1;min-width:0}
+      .appt .a-info b{font-size:14.5px;font-weight:800;display:block;line-height:1.3}
+      .appt .a-info span{font-size:12.5px;color:var(--ink-2);font-weight:600;display:block;margin-top:2px;line-height:1.4}
+      .tag{
+        display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.03em;
+        padding:3px 9px;border-radius:999px;margin-top:6px;
+      }
+      .tag.green{background:var(--green-soft);color:var(--green)}
+      .tag.amber{background:var(--amber-soft);color:var(--amber)}
+      .tag.blue{background:var(--blue-soft);color:var(--blue)}
+      .tag.red{background:var(--red-soft);color:var(--red)}
+
+      /* ---------- Exams ---------- */
+      .exam{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+      .exam:last-child{border-bottom:none;padding-bottom:2px}
+      .exam .e-ic{width:42px;height:42px;flex:0 0 auto;border-radius:13px;background:var(--surface-2);display:flex;align-items:center;justify-content:center}
+      .exam .e-ic svg{width:21px;height:21px;stroke:var(--ink-2)}
+      .exam .e-info{flex:1;min-width:0}
+      .exam .e-info b{font-size:14.5px;font-weight:800;display:block}
+      .exam .e-info span{font-size:12.5px;color:var(--ink-2);font-weight:600;display:block;margin-top:1px;line-height:1.45}
+      .exam .e-info .result{font-weight:800;color:var(--ink)}
+      .exam .e-info .result.warn{color:var(--amber)}
+
+      /* ---------- Alerts ---------- */
+      .alert-item{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+      .alert-item:last-child{border-bottom:none;padding-bottom:2px}
+      .alert-item .a-ic{width:40px;height:40px;flex:0 0 auto;border-radius:13px;display:flex;align-items:center;justify-content:center}
+      .alert-item .a-ic svg{width:20px;height:20px}
+      .alert-item .a-info{flex:1;min-width:0}
+      .alert-item .a-info b{font-size:14.5px;font-weight:800;display:block;line-height:1.3}
+      .alert-item .a-info span{font-size:12.5px;color:var(--ink-2);font-weight:600;display:block;margin-top:2px;line-height:1.45}
+
+      /* ---------- Summary ---------- */
+      .summary-box{
+        background:var(--surface-2);border-radius:14px;padding:14px;margin-top:12px;
+        font-size:13.5px;line-height:1.65;white-space:pre-wrap;display:none;
+      }
+      .summary-box.show{display:block}
+      .summary-actions{display:flex;gap:8px;margin-top:12px}
+      .summary-actions .pill-btn{flex:1}
+      .copy-ok{font-size:12.5px;color:var(--green);font-weight:800;text-align:center;margin-top:8px;min-height:16px}
+
+      /* ---------- Empty state ---------- */
+      .empty{
+        text-align:center;padding:26px 16px;color:var(--ink-2);
+      }
+      .empty svg{width:40px;height:40px;stroke:var(--ink-3);margin-bottom:8px}
+      .empty b{display:block;font-family:"Sora",sans-serif;font-size:15.5px;color:var(--ink);margin-bottom:4px}
+      .empty p{margin:0;font-size:13px;line-height:1.5}
+
+      /* ---------- Tabs ---------- */
+      .tab-panel{display:none}
+      .tab-panel.active{display:block;animation:fadeIn .25s ease}
+      @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+      @media (prefers-reduced-motion: reduce){
+        .tab-panel.active{animation:none}
+        .ring-fg{transition:none}
+      }
+      .tabbar{
+        position:fixed;left:50%;transform:translateX(-50%);
+        bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;
+        width:min(440px,calc(100% - 24px));
+        background:var(--surface);border:1px solid var(--line);
+        border-radius:999px;box-shadow:0 14px 34px rgba(10,40,26,.18);
+        display:flex;padding:6px;gap:2px;
+      }
+      .tabbar button{
+        flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+        padding:8px 2px;border-radius:999px;font-size:10.5px;font-weight:800;
+        color:var(--ink-3);min-height:52px;justify-content:center;
+      }
+      .tabbar button svg{width:21px;height:21px;stroke:currentColor}
+      .tabbar button.on{background:var(--green);color:#fff}
+      .footer-note{
+        text-align:center;font-size:12px;color:var(--ink-3);font-weight:600;
+        margin-top:26px;line-height:1.6;
+      }
+      .footer-note strong{color:var(--green)}
+    </style>
+  </head>
+  <body>
+    <div class="app">
+
+      <!-- Header -->
+      <header class="topbar">
+        <div class="avatar" id="avatarInitials">PE</div>
+        <div class="who">
+          <div class="hello">Olá,</div>
+          <div class="name" id="patientName">Paciente Exemplo</div>
+          <span class="clinic-chip"><span class="dot"></span>CK Clinic · Dr. Kitaro</span>
+        </div>
+        <button class="bell" id="bellBtn" aria-label="Ver alertas">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="badge" id="bellBadge"></span>
+        </button>
+      </header>
+
+      <!-- Brand / address -->
+      <div class="brand-strip">
+        <div class="mark">Postar<span>Mais</span></div>
+        <div class="addr">Acesse o app em<strong>postarmais.com.br/app</strong></div>
+      </div>
+
+      <!-- Demo banner -->
+      <div class="demo-banner" id="demoBanner">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <div>
+          <p><strong>Dados fictícios de exemplo.</strong> Esta tela mostra uma paciente de demonstração para você conhecer o app. Toque abaixo para apagar tudo e começar com os seus dados.</p>
+          <button class="clear-btn" id="clearBtn">Limpar e usar meus dados</button>
+        </div>
+      </div>
+
+      <!-- ============ HOJE ============ -->
+      <section class="tab-panel active" id="panel-hoje">
+
+        <div class="hero">
+          <div class="kicker">Sua jornada · Emagrecimento e longevidade</div>
+          <div class="hero-row">
+            <div class="ring-wrap">
+              <svg width="118" height="118" viewBox="0 0 118 118">
+                <circle class="ring-bg" cx="59" cy="59" r="50" fill="none" stroke-width="11"/>
+                <circle class="ring-fg" id="ringFg" cx="59" cy="59" r="50" fill="none" stroke-width="11" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+              </svg>
+              <div class="ring-center">
+                <span class="pct" id="ringPct">0%</span>
+                <span class="lbl">da meta</span>
+              </div>
+            </div>
+            <div class="hero-nums">
+              <div class="now"><span id="currentWeight">86,5</span> <small>kg</small></div>
+              <div class="goal">Meta: <span id="goalWeight">78 kg</span> · Início: <span id="startWeight">92,4 kg</span></div>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div class="hs"><b id="lostKg">−5,9 kg</b><span>perdidos</span></div>
+            <div class="hs"><b id="remainKg">8,5 kg</b><span>para a meta</span></div>
+            <div class="hs"><b id="journeyDays">49 dias</b><span>de jornada</span></div>
+          </div>
+        </div>
+
+        <div class="quick">
+          <div class="q">
+            <div class="ic ic-blue"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></div>
+            <b><span id="waterCount">5</span>/8</b><span>copos de água</span>
+            <div class="water-btns">
+              <button id="waterMinus" aria-label="Remover copo de água">−</button>
+              <button id="waterPlus" aria-label="Adicionar copo de água">+</button>
+            </div>
+          </div>
+          <div class="q">
+            <div class="ic ic-green"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-6M6 20V10M18 20V4"/></svg></div>
+            <b id="sleepVal">7h 20</b><span>de sono</span>
+          </div>
+          <div class="q">
+            <div class="ic ic-amber"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5 17.5 17.5"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg></div>
+            <b id="workoutVal">Feito</b><span>treino de hoje</span>
+          </div>
+        </div>
+
+        <div class="card" id="medsCard">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>Medicamentos de hoje</h3>
+          <p class="sub">Toque no círculo para marcar a dose como tomada.</p>
+          <div id="doseList"></div>
+          <div class="dose-progress" id="doseProgress"></div>
+        </div>
+
+        <div class="card" id="suppCard">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Suplementos</h3>
+          <div id="suppList"></div>
+        </div>
+
+        <div class="card inj" id="injCard">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6-6"/></svg>Injetável da semana</h3>
+          <div class="inj-head">
+            <div class="syr"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/></svg></div>
+            <div>
+              <b id="injName">Semaglutida 0,5 mg</b>
+              <span id="injNote">Aplicação subcutânea · 1x por semana</span>
+            </div>
+          </div>
+          <div class="inj-dates">
+            <div class="d"><span>Última aplicação</span><b id="injLast">02/12/2026</b></div>
+            <div class="d"><span>Próxima</span><b id="injNext">09/12/2026</b></div>
+          </div>
+          <button class="pill-btn" id="applyBtn">Aplicar hoje</button>
+        </div>
+
+        <h2 class="section-title">Nutrição <small>Plano da CK Clinic</small></h2>
+        <div class="card" id="nutritionCard">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>Plano alimentar de hoje</h3>
+          <div id="mealList"></div>
+          <div class="macro-row">
+            <div class="macro"><b id="macroKcal">1.490</b><span>kcal do dia</span></div>
+            <div class="macro"><b>118 g</b><span>proteína</span></div>
+            <div class="macro"><b>96 g</b><span>carboidrato</span></div>
+          </div>
+          <div class="add-row">
+            <input type="text" id="mealInput" placeholder="Registrar refeição… ex.: Lanche da tarde" aria-label="Registrar refeição" />
+            <button class="pill-btn" id="mealAddBtn">Registrar</button>
+          </div>
+        </div>
+
+        <h2 class="section-title">Lembretes</h2>
+        <div class="card" id="remCard">
+          <div id="remList"></div>
+        </div>
+
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Resumo para o médico</h3>
+          <p class="sub">Gere um resumo da sua evolução para levar à consulta com o Dr. Kitaro.</p>
+          <button class="pill-btn" id="summaryBtn" style="width:100%">Gerar resumo</button>
+          <div class="summary-box" id="summaryBox"></div>
+          <div class="summary-actions" id="summaryActions" style="display:none">
+            <button class="pill-btn ghost" id="copyBtn">Copiar resumo</button>
+            <button class="pill-btn" id="downloadBtn">Baixar (.txt)</button>
+          </div>
+          <div class="copy-ok" id="copyOk"></div>
+        </div>
+
+      </section>
+
+      <!-- ============ EVOLUÇÃO ============ -->
+      <section class="tab-panel" id="panel-evolucao">
+        <h2 class="section-title" style="margin-top:18px">Evolução do peso</h2>
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>Peso (kg)</h3>
+          <p class="sub" id="chartSub">Do início do tratamento até hoje.</p>
+          <div class="chart-wrap" id="chartWrap"></div>
+          <div class="add-row">
+            <input type="text" inputmode="decimal" id="weightInput" placeholder="Novo peso… ex.: 86,1" aria-label="Registrar novo peso" />
+            <button class="pill-btn" id="weightAddBtn">Registrar peso</button>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="sg"><span>Cintura</span><b id="waistVal">98 cm</b><small id="waistDelta">−9 cm desde o início</small></div>
+          <div class="sg"><span>IMC atual</span><b id="bmiVal">31,2</b><small>altura 1,66 m</small></div>
+          <div class="sg"><span>Média semanal</span><b>−0,84 kg</b><small>ritmo saudável</small></div>
+          <div class="sg"><span>Adesão às doses</span><b>93%</b><small>últimos 30 dias</small></div>
+        </div>
+
+        <h2 class="section-title">Histórico de pesagens</h2>
+        <div class="card">
+          <div id="weighList"></div>
+        </div>
+      </section>
+
+      <!-- ============ AGENDA ============ -->
+      <section class="tab-panel" id="panel-agenda">
+        <h2 class="section-title" style="margin-top:18px">Agenda</h2>
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>Consultas e retornos</h3>
+          <div id="apptList"></div>
+        </div>
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Lembretes de rotina</h3>
+          <div id="remListAgenda"></div>
+        </div>
+      </section>
+
+      <!-- ============ EXAMES ============ -->
+      <section class="tab-panel" id="panel-exames">
+        <h2 class="section-title" style="margin-top:18px">Exames e laudos</h2>
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Resultados recentes</h3>
+          <p class="sub">Todos os seus exames guardados em um só lugar, em PDF ou foto.</p>
+          <div id="examList"></div>
+        </div>
+        <h2 class="section-title">Vacinas</h2>
+        <div class="card">
+          <div id="vaccineList"></div>
+        </div>
+      </section>
+
+      <!-- ============ ALERTAS ============ -->
+      <section class="tab-panel" id="panel-alertas">
+        <h2 class="section-title" style="margin-top:18px">Alertas</h2>
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>O que precisa da sua atenção</h3>
+          <div id="alertList"></div>
+        </div>
+      </section>
+
+      <p class="footer-note">
+        Acompanhamento 360 · CK Clinic — Dr. Kitaro<br />
+        por <strong>PostarMais</strong> · <strong>postarmais.com.br/app</strong>
+      </p>
+    </div>
+
+    <!-- Floating tab bar -->
+    <nav class="tabbar" aria-label="Navegação principal">
+      <button class="tab-btn on" data-tab="hoje">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+        Hoje
+      </button>
+      <button class="tab-btn" data-tab="evolucao">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        Evolução
+      </button>
+      <button class="tab-btn" data-tab="agenda">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+        Agenda
+      </button>
+      <button class="tab-btn" data-tab="exames">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        Exames
+      </button>
+      <button class="tab-btn" data-tab="alertas">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        Alertas
+      </button>
+    </nav>
+
+    <script>
+      (function(){
+        "use strict";
+        var $ = function(id){ return document.getElementById(id); };
+
+        /* ---------------- State ---------------- */
+        var demo = true;
+        var state = {
+          start: 92.4, goal: 78,
+          weights: [
+            { d: "19/10", w: 92.4 },
+            { d: "26/10", w: 91.9 },
+            { d: "02/11", w: 91.2 },
+            { d: "09/11", w: 90.4 },
+            { d: "16/11", w: 89.5 },
+            { d: "23/11", w: 88.3 },
+            { d: "30/11", w: 87.2 },
+            { d: "06/12", w: 86.5 }
+          ],
+          water: 5,
+          doses: [
+            { time: "08:00", name: "Metformina 850 mg", detail: "1 comprimido · com o café da manhã", done: true, type: "med" },
+            { time: "08:00", name: "Vitamina D3 2.000 UI", detail: "1 cápsula · junto ao café da manhã", done: true, type: "med" },
+            { time: "13:00", name: "Ômega 3 1.000 mg", detail: "1 cápsula · após o almoço", done: false, type: "med" },
+            { time: "20:00", name: "Metformina 850 mg", detail: "1 comprimido · com o jantar", done: false, type: "med" },
+            { time: "22:00", name: "Magnésio 250 mg", detail: "1 cápsula · antes de dormir", done: false, type: "med" }
+          ],
+          supplements: [
+            { time: "07:30", name: "Whey Protein 30 g", detail: "1 dose · após o treino", done: true },
+            { time: "07:30", name: "Creatina 5 g", detail: "1 dose · junto ao whey", done: true },
+            { time: "21:00", name: "Colágeno 10 g", detail: "1 dose · à noite", done: false }
+          ],
+          meals: [
+            { name: "Café da manhã", detail: "Ovos mexidos, queijo branco e café sem açúcar", kcal: "320 kcal", icon: "sun" },
+            { name: "Almoço", detail: "Frango grelhado, arroz integral, feijão e salada verde", kcal: "540 kcal", icon: "sun" },
+            { name: "Lanche da tarde", detail: "Iogurte natural com morangos", kcal: "150 kcal", icon: "cup" },
+            { name: "Jantar (planejado)", detail: "Salmão, legumes no vapor e purê de abóbora", kcal: "480 kcal", icon: "moon" }
+          ],
+          reminders: [
+            { name: "Beber água", detail: "2 litros ao longo do dia", time: "Dia todo", color: "blue", icon: "drop" },
+            { name: "Academia", detail: "Musculação + 20 min de cardio · seg a sex", time: "18:30", color: "green", icon: "dumbbell" },
+            { name: "Almoço", detail: "Seguir o plano alimentar, sem pular refeição", time: "12:30", color: "amber", icon: "meal" },
+            { name: "Jantar", detail: "Refeição leve, até as 20h", time: "19:30", color: "amber", icon: "meal" },
+            { name: "Retorno CK Clinic", detail: "Consulta com o Dr. Kitaro", time: "12/12 · 09:00", color: "red", icon: "cal" }
+          ],
+          appointments: [
+            { day: "12", mon: "dez", title: "Retorno — Dr. Kitaro Mendonça", detail: "CK Clinic · 09:00 · Revisão de peso, exames e ajuste de dose", tag: "Confirmado", tagClass: "green" },
+            { day: "18", mon: "dez", title: "Nutricionista — CK Clinic", detail: "14:30 · Ajuste do plano alimentar do próximo ciclo", tag: "Agendado", tagClass: "blue" },
+            { day: "08", mon: "jan", title: "Exames de controle", detail: "Laboratório · coleta em jejum de 8h · glicemia, HbA1c e vitamina D", tag: "Jejum de 8h", tagClass: "amber" },
+            { day: "09", mon: "jan", title: "Retorno — Dr. Kitaro Mendonça", detail: "CK Clinic · 09:30 · Revisão dos exames de controle", tag: "Agendado", tagClass: "blue" }
+          ],
+          exams: [
+            { name: "Hemograma completo", detail: "12/11/2026 · Laboratório parceiro · PDF", result: "Dentro do esperado" },
+            { name: "Glicemia de jejum", detail: "12/11/2026 · PDF", result: "92 mg/dL — normal" },
+            { name: "Hemoglobina glicada (HbA1c)", detail: "12/11/2026 · PDF", result: "5,6% — dentro da meta" },
+            { name: "Vitamina D (25-OH)", detail: "12/11/2026 · PDF", result: "28 ng/mL — abaixo do ideal", warn: true },
+            { name: "TSH e T4 livre", detail: "28/10/2026 · Foto do laudo", result: "Função tireoidiana normal" },
+            { name: "Perfil lipídico", detail: "28/10/2026 · PDF", result: "Colesterol total 178 mg/dL" }
+          ],
+          vaccines: [
+            { name: "Influenza (gripe)", detail: "Aplicada em 15/04/2026 · dose anual", result: "Em dia" },
+            { name: "COVID-19 — reforço", detail: "Aplicada em 02/09/2026", result: "Em dia" },
+            { name: "Hepatite B — 2ª dose", detail: "Pendente · agendar na próxima consulta", result: "Pendente", warn: true }
+          ],
+          alerts: [
+            { title: "Retorno em 6 dias", detail: "Consulta com o Dr. Kitaro no dia 12/12, às 09:00, na CK Clinic. Leve o resumo da evolução.", color: "green", icon: "cal" },
+            { title: "Próxima aplicação do injetável", detail: "Semaglutida 0,5 mg no dia 09/12. Não atrase a aplicação semanal.", color: "blue", icon: "syringe" },
+            { title: "Vitamina D abaixo do ideal", detail: "Último exame: 28 ng/mL. A suplementação foi ajustada — novo exame de controle em 08/01.", color: "amber", icon: "sun" },
+            { title: "Vacina pendente", detail: "2ª dose da Hepatite B aguardando agendamento.", color: "amber", icon: "shield" },
+            { title: "Metformina terminando", detail: "Restam cerca de 5 dias de comprimidos. Providencie a reposição antes de acabar.", color: "red", icon: "pill" }
+          ]
+        };
+
+        var ICONS = {
+          drop: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>',
+          dumbbell: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5 17.5 17.5"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>',
+          meal: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>',
+          cal: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>',
+          sun: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+          moon: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+          cup: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/></svg>',
+          pill: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>',
+          shield: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+          syringe: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/></svg>',
+          file: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>',
+          check: '<svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'
+        };
+        function colorBg(c){
+          return c === "blue" ? "var(--blue-soft)" : c === "amber" ? "var(--amber-soft)" : c === "red" ? "var(--red-soft)" : "var(--green-soft)";
+        }
+        function colorFg(c){
+          return c === "blue" ? "var(--blue)" : c === "amber" ? "var(--amber)" : c === "red" ? "var(--red)" : "var(--green)";
+        }
+        function fmt(n){ return n.toFixed(1).replace(".", ","); }
+
+        /* ---------------- Tabs ---------------- */
+        var tabBtns = document.querySelectorAll(".tab-btn");
+        function goTab(name){
+          tabBtns.forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-tab") === name); });
+          document.querySelectorAll(".tab-panel").forEach(function(p){ p.classList.remove("active"); });
+          $("panel-" + name).classList.add("active");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        tabBtns.forEach(function(b){
+          b.addEventListener("click", function(){ goTab(b.getAttribute("data-tab")); });
+        });
+        $("bellBtn").addEventListener("click", function(){ goTab("alertas"); });
+
+        /* ---------------- Hero / progress ---------------- */
+        function currentWeight(){
+          return state.weights.length ? state.weights[state.weights.length - 1].w : state.start;
+        }
+        function renderHero(){
+          var cur = currentWeight();
+          var total = state.start - state.goal;
+          var lost = state.start - cur;
+          var pct = total > 0 ? Math.max(0, Math.min(100, Math.round(lost / total * 100))) : 0;
+          $("currentWeight").textContent = fmt(cur);
+          $("goalWeight").textContent = state.goal + " kg";
+          $("startWeight").textContent = fmt(state.start) + " kg";
+          $("lostKg").textContent = "−" + fmt(lost) + " kg";
+          $("remainKg").textContent = fmt(Math.max(0, cur - state.goal)) + " kg";
+          $("ringPct").textContent = pct + "%";
+          var C = 314.16;
+          $("ringFg").style.strokeDashoffset = String(C - (C * pct / 100));
+          var bmi = cur / (1.66 * 1.66);
+          $("bmiVal").textContent = fmt(bmi);
+        }
+
+        /* ---------------- Doses ---------------- */
+        function renderDoses(){
+          var list = $("doseList");
+          list.innerHTML = "";
+          if (!state.doses.length){
+            list.innerHTML = '<div class="empty"><b>Nenhum medicamento</b><p>Quando a clínica prescrever, as doses do dia aparecem aqui.</p></div>';
+            $("doseProgress").textContent = "";
+            return;
+          }
+          state.doses.forEach(function(d, i){
+            var row = document.createElement("div");
+            row.className = "dose" + (d.done ? " done" : "");
+            row.innerHTML = '<div class="time">' + d.time + '</div>' +
+              '<div class="info"><b></b><span></span></div>' +
+              '<button class="check" aria-label="Marcar dose como tomada">' + ICONS.check + '</button>';
+            row.querySelector("b").textContent = d.name;
+            row.querySelector("span").textContent = d.detail;
+            row.querySelector(".check").addEventListener("click", function(){
+              state.doses[i].done = !state.doses[i].done;
+              renderDoses();
+            });
+            list.appendChild(row);
+          });
+          var done = state.doses.filter(function(d){ return d.done; }).length;
+          $("doseProgress").innerHTML = "<b>" + done + " de " + state.doses.length + "</b> doses tomadas hoje";
+        }
+        function renderSupps(){
+          var list = $("suppList");
+          list.innerHTML = "";
+          if (!state.supplements.length){
+            list.innerHTML = '<div class="empty"><b>Nenhum suplemento</b><p>Os suplementos do seu plano aparecem aqui, separados dos medicamentos.</p></div>';
+            return;
+          }
+          state.supplements.forEach(function(d, i){
+            var row = document.createElement("div");
+            row.className = "dose" + (d.done ? " done" : "");
+            row.innerHTML = '<div class="time">' + d.time + '</div>' +
+              '<div class="info"><b></b><span></span></div>' +
+              '<button class="check" aria-label="Marcar suplemento como tomado">' + ICONS.check + '</button>';
+            row.querySelector("b").textContent = d.name;
+            row.querySelector("span").textContent = d.detail;
+            row.querySelector(".check").addEventListener("click", function(){
+              state.supplements[i].done = !state.supplements[i].done;
+              renderSupps();
+            });
+            list.appendChild(row);
+          });
+        }
+
+        /* ---------------- Water ---------------- */
+        function renderWater(){ $("waterCount").textContent = state.water; }
+        $("waterPlus").addEventListener("click", function(){ if (state.water < 8) state.water++; renderWater(); });
+        $("waterMinus").addEventListener("click", function(){ if (state.water > 0) state.water--; renderWater(); });
+
+        /* ---------------- Injectable ---------------- */
+        $("applyBtn").addEventListener("click", function(){
+          var btn = $("applyBtn");
+          var today = new Date();
+          function p(n){ return (n < 10 ? "0" : "") + n; }
+          var todayStr = p(today.getDate()) + "/" + p(today.getMonth() + 1) + "/" + today.getFullYear();
+          var next = new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000);
+          var nextStr = p(next.getDate()) + "/" + p(next.getMonth() + 1) + "/" + next.getFullYear();
+          $("injLast").textContent = todayStr;
+          $("injNext").textContent = nextStr;
+          btn.textContent = "Aplicado hoje ✓ · próxima em " + nextStr;
+          btn.classList.add("applied");
+        });
+
+        /* ---------------- Meals ---------------- */
+        function renderMeals(){
+          var list = $("mealList");
+          list.innerHTML = "";
+          if (!state.meals.length){
+            list.innerHTML = '<div class="empty"><b>Sem refeições registradas</b><p>Registre sua primeira refeição no campo abaixo.</p></div>';
+            return;
+          }
+          state.meals.forEach(function(m){
+            var row = document.createElement("div");
+            row.className = "meal";
+            row.innerHTML = '<div class="m-ic">' + (ICONS[m.icon] || ICONS.meal) + '</div>' +
+              '<div class="m-info"><b></b><span></span></div><div class="kcal"></div>';
+            row.querySelector("b").textContent = m.name;
+            row.querySelector("span").textContent = m.detail;
+            row.querySelector(".kcal").textContent = m.kcal;
+            list.appendChild(row);
+          });
+        }
+        $("mealAddBtn").addEventListener("click", function(){
+          var v = $("mealInput").value.trim();
+          if (!v) return;
+          state.meals.push({ name: v, detail: "Registrado por você agora", kcal: "—", icon: "cup" });
+          $("mealInput").value = "";
+          renderMeals();
+        });
+
+        /* ---------------- Reminders ---------------- */
+        function renderReminders(targetId){
+          var list = $(targetId);
+          list.innerHTML = "";
+          if (!state.reminders.length){
+            list.innerHTML = '<div class="empty"><b>Sem lembretes</b><p>Água, academia, refeições e retornos aparecem aqui.</p></div>';
+            return;
+          }
+          state.reminders.forEach(function(r){
+            var row = document.createElement("div");
+            row.className = "rem";
+            row.innerHTML = '<div class="r-ic" style="background:' + colorBg(r.color) + ';color:' + colorFg(r.color) + '">' +
+              '<span style="display:flex" class="ric">' + (ICONS[r.icon] || ICONS.cal) + '</span></div>' +
+              '<div class="r-info"><b></b><span></span></div><div class="r-time"></div>';
+            row.querySelector(".ric svg").style.stroke = colorFg(r.color);
+            row.querySelector(".r-info b").textContent = r.name;
+            row.querySelector(".r-info span").textContent = r.detail;
+            row.querySelector(".r-time").textContent = r.time;
+            list.appendChild(row);
+          });
+        }
+
+        /* ---------------- Chart ---------------- */
+        function renderChart(){
+          var wrap = $("chartWrap");
+          var data = state.weights;
+          if (data.length < 2){
+            wrap.innerHTML = '<div class="empty"><b>Sem pesagens ainda</b><p>Registre seu peso para ver o gráfico de evolução.</p></div>';
+          } else {
+            var W = 380, H = 190, padL = 34, padR = 12, padT = 16, padB = 26;
+            var vals = data.map(function(p){ return p.w; });
+            var max = Math.ceil(Math.max.apply(null, vals) + 1);
+            var min = Math.floor(Math.min.apply(null, vals.concat([state.goal])) - 1);
+            function X(i){ return padL + (W - padL - padR) * (i / (data.length - 1)); }
+            function Y(v){ return padT + (H - padT - padB) * (1 - (v - min) / (max - min)); }
+            var pts = data.map(function(p, i){ return [X(i), Y(p.w)]; });
+            var line = pts.map(function(p, i){ return (i === 0 ? "M" : "L") + p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
+            var area = line + " L" + pts[pts.length - 1][0].toFixed(1) + "," + (H - padB) + " L" + pts[0][0].toFixed(1) + "," + (H - padB) + " Z";
+            var grid = "";
+            for (var g = 0; g <= 3; g++){
+              var gv = min + (max - min) * g / 3;
+              var gy = Y(gv);
+              grid += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" style="stroke:var(--line)" stroke-width="1"/>' +
+                      '<text x="' + (padL - 6) + '" y="' + (gy + 4) + '" text-anchor="end" font-size="10" style="fill:var(--ink-3)" font-weight="700">' + Math.round(gv) + '</text>';
+            }
+            var goalY = Y(state.goal);
+            var dots = "", labels = "";
+            pts.forEach(function(p, i){
+              dots += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" style="fill:var(--surface);stroke:var(--green)" stroke-width="2.5"/>';
+              labels += '<text x="' + p[0] + '" y="' + (H - 8) + '" text-anchor="middle" font-size="9.5" style="fill:var(--ink-3)" font-weight="700">' + data[i].d + '</text>';
+            });
+            var last = pts[pts.length - 1];
+            wrap.innerHTML =
+              '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Gráfico de evolução do peso">' +
+              '<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#0d7a4c" stop-opacity="0.32"/>' +
+              '<stop offset="100%" stop-color="#0d7a4c" stop-opacity="0.02"/></linearGradient></defs>' +
+              grid +
+              '<line x1="' + padL + '" y1="' + goalY + '" x2="' + (W - padR) + '" y2="' + goalY + '" style="stroke:var(--amber)" stroke-width="1.5" stroke-dasharray="5 4"/>' +
+              '<text x="' + (W - padR) + '" y="' + (goalY - 5) + '" text-anchor="end" font-size="10" style="fill:var(--amber)" font-weight="800">meta ' + state.goal + ' kg</text>' +
+              '<path d="' + area + '" fill="url(#ag)"/>' +
+              '<path d="' + line + '" fill="none" style="stroke:var(--green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+              dots + labels +
+              '<text x="' + Math.min(last[0], W - padR) + '" y="' + (last[1] - 12) + '" text-anchor="end" font-size="12" style="fill:var(--ink)" font-weight="800">' + fmt(currentWeight()) + ' kg</text>' +
+              '</svg>';
+          }
+          /* weigh-in history */
+          var wl = $("weighList");
+          wl.innerHTML = "";
+          if (!state.weights.length){
+            wl.innerHTML = '<div class="empty"><b>Nenhuma pesagem</b><p>Suas pesagens semanais aparecem aqui.</p></div>';
+            return;
+          }
+          var rev = state.weights.slice().reverse();
+          rev.forEach(function(p, i){
+            var prev = rev[i + 1];
+            var delta = prev ? (p.w - prev.w) : 0;
+            var row = document.createElement("div");
+            row.className = "weigh-row";
+            row.innerHTML = '<span class="d">' + p.d + '/2026</span>' +
+              '<span class="w">' + fmt(p.w) + ' kg</span>' +
+              (prev ? '<span class="delta">' + (delta <= 0 ? "−" : "+") + fmt(Math.abs(delta)) + ' kg</span>' : '<span class="delta">início</span>');
+            wl.appendChild(row);
+          });
+        }
+        $("weightAddBtn").addEventListener("click", function(){
+          var v = parseFloat($("weightInput").value.replace(",", "."));
+          if (isNaN(v) || v < 30 || v > 400) return;
+          var today = new Date();
+          function p(n){ return (n < 10 ? "0" : "") + n; }
+          state.weights.push({ d: p(today.getDate()) + "/" + p(today.getMonth() + 1), w: Math.round(v * 10) / 10 });
+          $("weightInput").value = "";
+          renderChart();
+          renderHero();
+        });
+
+        /* ---------------- Agenda / Exams / Alerts ---------------- */
+        function renderAppointments(){
+          var list = $("apptList");
+          list.innerHTML = "";
+          if (!state.appointments.length){
+            list.innerHTML = '<div class="empty"><b>Nenhuma consulta</b><p>Consultas, retornos e exames agendados aparecem aqui.</p></div>';
+            return;
+          }
+          state.appointments.forEach(function(a){
+            var row = document.createElement("div");
+            row.className = "appt";
+            row.innerHTML = '<div class="date-box"><b>' + a.day + '</b><span>' + a.mon + '</span></div>' +
+              '<div class="a-info"><b></b><span></span><span class="tag ' + a.tagClass + '"></span></div>';
+            row.querySelector("b").textContent = a.title;
+            row.querySelector("span:not(.tag)").textContent = a.detail;
+            row.querySelector(".tag").textContent = a.tag;
+            list.appendChild(row);
+          });
+        }
+        function renderExamList(targetId, items, emptyTitle, emptyText){
+          var list = $(targetId);
+          list.innerHTML = "";
+          if (!items.length){
+            list.innerHTML = '<div class="empty"><b>' + emptyTitle + '</b><p>' + emptyText + '</p></div>';
+            return;
+          }
+          items.forEach(function(e){
+            var row = document.createElement("div");
+            row.className = "exam";
+            row.innerHTML = '<div class="e-ic">' + ICONS.file + '</div>' +
+              '<div class="e-info"><b></b><span></span><span class="result' + (e.warn ? " warn" : "") + '"></span></div>';
+            row.querySelector("b").textContent = e.name;
+            var spans = row.querySelectorAll("span");
+            spans[0].textContent = e.detail;
+            spans[1].textContent = e.result;
+            list.appendChild(row);
+          });
+        }
+        function renderAlerts(){
+          var list = $("alertList");
+          list.innerHTML = "";
+          if (!state.alerts.length){
+            list.innerHTML = '<div class="empty"><b>Tudo em dia</b><p>Retornos, vacinas, exames e medicamentos geram alertas aqui.</p></div>';
+            $("bellBadge").style.display = "none";
+            return;
+          }
+          $("bellBadge").style.display = "";
+          state.alerts.forEach(function(a){
+            var row = document.createElement("div");
+            row.className = "alert-item";
+            row.innerHTML = '<div class="a-ic" style="background:' + colorBg(a.color) + '"><span style="display:flex" class="aic">' + (ICONS[a.icon] || ICONS.cal) + '</span></div>' +
+              '<div class="a-info"><b></b><span></span></div>';
+            row.querySelector(".aic svg").style.stroke = colorFg(a.color);
+            row.querySelector("b").textContent = a.title;
+            row.querySelector("span:not(.aic)").textContent = a.detail;
+            list.appendChild(row);
+          });
+        }
+
+        /* ---------------- Summary for the doctor ---------------- */
+        var summaryText = "";
+        $("summaryBtn").addEventListener("click", function(){
+          var cur = currentWeight();
+          var done = state.doses.filter(function(d){ return d.done; }).length;
+          summaryText =
+            "RESUMO DO PACIENTE — CK CLINIC (Dr. Kitaro)\n" +
+            "Paciente: " + $("patientName").textContent + "\n" +
+            "Gerado em: " + new Date().toLocaleDateString("pt-BR") + "\n\n" +
+            "PESO E META\n" +
+            "• Peso inicial: " + fmt(state.start) + " kg\n" +
+            "• Peso atual: " + fmt(cur) + " kg (−" + fmt(state.start - cur) + " kg)\n" +
+            "• Meta: " + state.goal + " kg (faltam " + fmt(Math.max(0, cur - state.goal)) + " kg)\n" +
+            "• Cintura: " + $("waistVal").textContent + " · IMC: " + $("bmiVal").textContent + "\n\n" +
+            "ADESÃO HOJE\n" +
+            "• Medicamentos: " + done + " de " + state.doses.length + " doses tomadas\n" +
+            "• Água: " + state.water + " de 8 copos · Sono: " + $("sleepVal").textContent + " · Treino: " + $("workoutVal").textContent + "\n\n" +
+            "INJETÁVEL\n" +
+            "• " + $("injName").textContent + " — última: " + $("injLast").textContent + " · próxima: " + $("injNext").textContent + "\n\n" +
+            "PLANO ALIMENTAR\n" +
+            "• " + state.meals.length + " refeições no plano de hoje · " + $("macroKcal").textContent + " kcal previstas\n\n" +
+            "PRÓXIMO RETORNO\n" +
+            "• 12/12/2026, às 09:00 — CK Clinic";
+          var box = $("summaryBox");
+          box.textContent = summaryText;
+          box.classList.add("show");
+          $("summaryActions").style.display = "flex";
+          $("copyOk").textContent = "";
+        });
+        $("copyBtn").addEventListener("click", function(){
+          function done(){ $("copyOk").textContent = "Resumo copiado."; }
+          if (navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(summaryText).then(done, function(){ fallback(); });
+          } else { fallback(); }
+          function fallback(){
+            var ta = document.createElement("textarea");
+            ta.value = summaryText;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch(e){ $("copyOk").textContent = "Selecione o texto do resumo e copie manualmente."; }
+            document.body.removeChild(ta);
+          }
+        });
+        $("downloadBtn").addEventListener("click", function(){
+          var blob = new Blob([summaryText], { type: "text/plain;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "resumo-ck-clinic.txt";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function(){ URL.revokeObjectURL(url); }, 500);
+        });
+
+        /* ---------------- Clear demo data ---------------- */
+        $("clearBtn").addEventListener("click", function(){
+          demo = false;
+          state.weights = [];
+          state.doses = [];
+          state.supplements = [];
+          state.meals = [];
+          state.reminders = [
+            { name: "Beber água", detail: "2 litros ao longo do dia", time: "Dia todo", color: "blue", icon: "drop" },
+            { name: "Academia", detail: "Defina seus dias e horário de treino", time: "—", color: "green", icon: "dumbbell" },
+            { name: "Almoço", detail: "Horário da sua refeição principal", time: "—", color: "amber", icon: "meal" },
+            { name: "Jantar", detail: "Refeição leve no fim do dia", time: "—", color: "amber", icon: "meal" }
+          ];
+          state.appointments = [];
+          state.exams = [];
+          state.vaccines = [];
+          state.alerts = [];
+          state.water = 0;
+          $("patientName").textContent = "Meu acompanhamento";
+          $("avatarInitials").textContent = "EU";
+          $("journeyDays").textContent = "Dia 1";
+          $("sleepVal").textContent = "—";
+          $("workoutVal").textContent = "—";
+          $("waistVal").textContent = "—";
+          $("waistDelta").textContent = "registre suas medidas";
+          $("macroKcal").textContent = "0";
+          $("injName").textContent = "Nenhum injetável no plano";
+          $("injNote").textContent = "Quando a clínica prescrever, ele aparece aqui";
+          $("injLast").textContent = "—";
+          $("injNext").textContent = "—";
+          $("applyBtn").style.display = "none";
+          $("chartSub").textContent = "Registre seu peso abaixo para começar a sua curva.";
+          $("demoBanner").classList.add("hidden");
+          renderAll();
+        });
+
+        /* ---------------- Init ---------------- */
+        function renderAll(){
+          renderHero();
+          renderDoses();
+          renderSupps();
+          renderWater();
+          renderMeals();
+          renderReminders("remList");
+          renderReminders("remListAgenda");
+          renderChart();
+          renderAppointments();
+          renderExamList("examList", state.exams, "Nenhum exame guardado", "Seus laudos em PDF ou foto ficam guardados aqui.");
+          renderExamList("vaccineList", state.vaccines, "Nenhuma vacina registrada", "Suas vacinas e próximas doses aparecem aqui.");
+          renderAlerts();
+        }
+        renderAll();
+      })();
+    </script>
+  </body>
+</html>
